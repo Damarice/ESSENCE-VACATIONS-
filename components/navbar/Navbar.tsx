@@ -43,7 +43,6 @@ export function Navbar({ items }: { items: NavItem[] }) {
             alt={`${site.name} logo`}
             width={1131}
             height={553}
-            priority
             className="h-[3.8rem] w-auto"
           />
         </Link>

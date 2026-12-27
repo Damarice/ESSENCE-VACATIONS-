@@ -41,7 +41,8 @@ export function InquiryForm() {
     if (g("website")) { setStatus("sent"); form.reset(); return; }
 
     const payload: InquiryPayload = {
-      firstName: g("firstName"), lastName: g("lastName"), email: g("email"), phone: g("phone"), travelers: g("travelers"),
+      firstName: g("firstName"), lastName: g("lastName"), email: g("email"), phone: g("phone"),
+      travelers: `${Number(g("adults") || 0) + Number(g("children") || 0)} (${g("adults") || "0"} adults, ${g("children") || "0"} children)`,
       month: g("month"), duration: g("duration"), styles: f.getAll("styles").map(String), destinations: g("destinations"),
       budget: g("budget"), message: g("message"),
     };
@@ -62,7 +63,8 @@ export function InquiryForm() {
         <div><label className={label} htmlFor="lastName">Last Name</label><input id="lastName" name="lastName" required autoComplete="family-name" className={field} /></div>
         <div><label className={label} htmlFor="email">Email</label><input id="email" name="email" type="email" required autoComplete="email" className={field} /></div>
         <div><label className={label} htmlFor="phone">Phone</label><input id="phone" name="phone" type="tel" autoComplete="tel" className={field} /></div>
-        <div><label className={label} htmlFor="travelers">Number of Travelers</label><input id="travelers" name="travelers" type="number" min={1} defaultValue={adultsDefault && childrenDefault ? String(Number(adultsDefault)+Number(childrenDefault)) : adultsDefault ?? ""} className={field} /></div>
+        <div><label className={label} htmlFor="adults">Adults</label><input id="adults" name="adults" type="number" min={1} required defaultValue={adultsDefault ?? "2"} className={field} /></div>
+        <div><label className={label} htmlFor="children">Children</label><input id="children" name="children" type="number" min={0} required defaultValue={childrenDefault ?? "0"} className={field} /></div>
         <div><label className={label} htmlFor="month">Travel Date / Month</label><input id="month" name="month" type={dateDefault ? "date" : "text"} defaultValue={dateDefault || ""} placeholder="Preferred travel date or month" className={field} /></div>
         <div><label className={label} htmlFor="duration">Duration</label>
           <select id="duration" name="duration" className={field} defaultValue=""><option value="">Select</option><option>1–3 days</option><option>4–5 days</option><option>6–7 days</option><option>8–10 days</option><option>10+ days</option></select></div>

@@ -5,8 +5,7 @@ import { Navbar } from "@/components/navbar/Navbar";
 import { Footer } from "@/components/footer/Footer";
 import { site } from "@/data/site";
 import { getNav } from "@/lib/nav";
-import { ChatBot } from "@/components/widgets/ChatBot";
-import { WhatsAppButton } from "@/components/widgets/WhatsAppButton";
+import { LazyWidgets } from "@/components/widgets/LazyWidgets";
 import { Analytics } from "@vercel/analytics/next"
 
 const heading = Cormorant_Garamond({
@@ -27,6 +26,7 @@ export const metadata: Metadata = {
   title: { default: `${site.name} | Luxury Kenyan Travel`, template: `%s | ${site.shortName}` },
   description,
   alternates: { canonical: "/" },
+  icons: { icon: "/icon.png", shortcut: "/icon.png", apple: "/icon.png" },
   openGraph: { title: `${site.name} | Luxury Kenyan Travel`, description, url: "/", siteName: site.name, type: "website", images: [{ url: "/images/hero-kenya.jpg" }] },
   twitter: { card: "summary_large_image", title: `${site.name} | Luxury Kenyan Travel`, description, images: ["/images/hero-kenya.jpg"] },
 };
@@ -40,9 +40,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Navbar items={getNav()} />
         <main id="main">{children}</main>
         <Footer />
-        <ChatBot />
-        <WhatsAppButton />
-        <Analytics />
+        <LazyWidgets />
+        {process.env.VERCEL === "1" ? <Analytics /> : null}
       </body>
     </html>
   );

@@ -86,7 +86,7 @@ export function Footer() {
       </div>
       <div className="border-t border-navy/10">
         <div className="luxury-container flex flex-col gap-3 py-5 text-xs text-navy/55 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {site.legalName}. All rights reserved.</p>
           <PrivacyPolicyLink className="transition-colors hover:text-gold" />
         </div>
       </div>
