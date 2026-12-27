@@ -15,11 +15,28 @@ const destinationCountries: Record<string, string> = {
   "maasai-mara": "Kenya", amboseli: "Kenya", samburu: "Kenya", diani: "Kenya",
   zanzibar: "Tanzania", naivasha: "Kenya", serengeti: "Tanzania", "ngorongoro-crater": "Tanzania",
 };
+const destinationImages: Record<string, string> = {
+  "maasai-mara": "/images/optimized/maasai-mara.webp", amboseli: "/images/optimized/amboseli.webp",
+  samburu: "/images/optimized/samburu.webp", diani: "/images/optimized/diani.webp",
+  zanzibar: "/images/optimized/beach.webp", naivasha: "/images/optimized/naivasha.webp",
+  serengeti: "/images/optimized/safari.webp", "ngorongoro-crater": "/images/optimized/kenya-landscape.webp",
+};
+const experienceImages: Record<string, string> = {
+  safari: "/images/optimized/safari.webp", beach: "/images/optimized/beach-holiday.webp",
+  "lakefront-scenic-getaways": "/images/optimized/naivasha.webp", mountain: "/images/optimized/mountain-adventure.webp",
+  "cultural-heritage": "/images/optimized/cultural-experience.webp", baecations: "/images/optimized/honeymoon.webp",
+};
+const itineraryImages: Record<string, string> = {
+  "signature-journey-kenya-heartland": "/images/optimized/mara-safari.webp",
+  "east-africa-grand-safari": "/images/optimized/safari.webp",
+  "coastal-escape-to-diani-beach": "/images/optimized/coast-escape.webp",
+  "great-rift-valley-getaway": "/images/optimized/rift-valley.webp",
+};
 const accommodationCategories = [
-  { title: "Luxury Safari Lodges", description: "Elegant safari stays set close to extraordinary wildlife and expansive landscapes.", image: "/images/mara-safari.jpg", alt: "Luxury safari lodge or camp landscape" },
-  { title: "Coastal Luxury Resorts", description: "Beautiful beachfront stays for unhurried days along the Indian Ocean.", image: "/images/beach-holiday.jpg", alt: "Coastal luxury resort and beach" },
-  { title: "Lakeside Retreats", description: "Peaceful lakeside accommodation for scenic, restorative escapes.", image: "/images/naivasha.jpg", alt: "Peaceful lakeside retreat setting" },
-  { title: "Romantic Getaways", description: "Intimate, beautifully considered retreats for memorable time together.", image: "/images/honeymoon.jpg", alt: "Intimate luxury romantic getaway" },
+  { title: "Luxury Safari Lodges", description: "Elegant safari stays set close to extraordinary wildlife and expansive landscapes.", image: "/images/optimized/mara-safari.webp", alt: "Luxury safari lodge or camp landscape" },
+  { title: "Coastal Luxury Resorts", description: "Beautiful beachfront stays for unhurried days along the Indian Ocean.", image: "/images/optimized/beach-holiday.webp", alt: "Coastal luxury resort and beach" },
+  { title: "Lakeside Retreats", description: "Peaceful lakeside accommodation for scenic, restorative escapes.", image: "/images/optimized/naivasha.webp", alt: "Peaceful lakeside retreat setting" },
+  { title: "Romantic Getaways", description: "Intimate, beautifully considered retreats for memorable time together.", image: "/images/optimized/honeymoon.webp", alt: "Intimate luxury romantic getaway" },
 ];
 
 export default function Home() {
@@ -34,7 +51,7 @@ export default function Home() {
 
       <section className="luxury-container grid items-center gap-10 py-24 md:grid-cols-2 md:gap-16 md:py-32">
         <div className="relative aspect-[4/5] overflow-hidden">
-          <Image src="/images/intro-photo.jpg" alt="African landscape and journey" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
+          <Image src="/images/optimized/intro-photo.webp" alt="African landscape and journey" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
         </div>
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">Welcome to Essence Vacations</p>
@@ -54,7 +71,7 @@ export default function Home() {
             {featuredDestinations.map((destination) => (
               <Link key={destination.slug} href={`/destinations/${destination.slug}`} className="group overflow-hidden bg-navy">
                 <div className="relative aspect-[4/5]">
-                  <Image src={destination.image} alt={destination.name} fill sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                  <Image src={destinationImages[destination.slug] ?? destination.image} alt={destination.name} fill sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-transparent to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5">
                     <p className="text-[0.62rem] uppercase tracking-[0.22em] text-gold">{destinationCountries[destination.slug] ?? destination.region}</p>
@@ -74,7 +91,7 @@ export default function Home() {
           {featuredExperiences.map((experience) => (
             <Link key={experience.slug} href={`/experiences/${experience.slug}`} className="group">
               <div className="relative aspect-[16/11] overflow-hidden">
-                <Image src={experience.image} alt={experience.name} fill sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                <Image src={experienceImages[experience.slug] ?? experience.image} alt={experience.name} fill sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                 <div className="absolute inset-0 bg-navy/15" />
               </div>
               <h3 className="mt-5 font-heading text-3xl text-navy">{experience.name}</h3>
@@ -105,7 +122,7 @@ export default function Home() {
         <div className="grid gap-6 md:grid-cols-2">
           {featuredItineraries.map((itinerary) => (
             <Link key={itinerary.slug} href={`/itineraries/${itinerary.slug}`} className="group grid overflow-hidden border border-navy/10 bg-white sm:grid-cols-[.85fr_1fr]">
-              <div className="relative min-h-64"><Image src={itinerary.image} alt={itinerary.title} fill sizes="(min-width:768px) 25vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" /></div>
+              <div className="relative min-h-64"><Image src={itineraryImages[itinerary.slug] ?? itinerary.image} alt={itinerary.title} fill sizes="(min-width:768px) 25vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" /></div>
               <div className="p-6 sm:p-8"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">{itinerary.days} Days</p><h3 className="mt-3 font-heading text-3xl text-navy">{itinerary.title}</h3><p className="mt-4 text-sm leading-7 text-charcoal/70">{itinerary.summary}</p><span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-navy">View Journey <ArrowRight className="h-4 w-4" /></span></div>
             </Link>
           ))}
@@ -114,7 +131,7 @@ export default function Home() {
 
       <section className="bg-navy text-white">
         <div className="grid lg:grid-cols-2">
-          <div className="relative min-h-[420px] lg:min-h-[620px]"><Image src="/images/honeymoon.jpg" alt="Intimate romantic getaway" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" /></div>
+          <div className="relative min-h-[420px] lg:min-h-[620px]"><Image src="/images/optimized/honeymoon.webp" alt="Intimate romantic getaway" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" /></div>
           <div className="flex items-center px-5 py-16 md:px-12 lg:px-16">
             <div className="max-w-xl"><p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">Baecations & intimate getaways</p><h2 className="mt-4 font-heading text-5xl leading-none md:text-6xl">Where Luxury Meets Romance — Exclusively by Essence Vacations.</h2>
               <p className="mt-6 text-sm leading-7 text-white/75">Sunset boat rides on Lake Naivasha, Crescent Island couples walks, candlelit lakeside dinners and thoughtfully selected romantic accommodation.</p>
@@ -142,10 +159,10 @@ export default function Home() {
         </div>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { area: "Naivasha", image: "/images/naivasha.jpg", alt: "Naivasha lake and surrounding landscape", names: ["Osotua Luxury Resort", "Enashipai Resort & Spa", "Lake Naivasha Sopa Lodge", "Lake Naivasha Crescent Camp"] },
-            { area: "Maasai Mara", image: "/images/maasai-mara.jpg", alt: "Maasai Mara landscape", names: ["Mara Serena Safari Lodge", "Basecamp Explorer", "Fig Tree Camp", "Sarova Mara Game Camp"] },
-            { area: "Amboseli", image: "/images/amboseli.jpg", alt: "Amboseli wildlife landscape", names: ["Oltukai Lodge", "Amboseli Serena Safari Lodge"] },
-            { area: "Diani", image: "/images/diani.jpg", alt: "Diani beach coastline", names: ["Baobab Beach Resort & Spa", "Leopard Beach Resort", "Swahili Beach"] },
+            { area: "Naivasha", image: "/images/optimized/naivasha.webp", alt: "Naivasha lake and surrounding landscape", names: ["Osotua Luxury Resort", "Enashipai Resort & Spa", "Lake Naivasha Sopa Lodge", "Lake Naivasha Crescent Camp"] },
+            { area: "Maasai Mara", image: "/images/optimized/maasai-mara.webp", alt: "Maasai Mara landscape", names: ["Mara Serena Safari Lodge", "Basecamp Explorer", "Fig Tree Camp", "Sarova Mara Game Camp"] },
+            { area: "Amboseli", image: "/images/optimized/amboseli.webp", alt: "Amboseli wildlife landscape", names: ["Oltukai Lodge", "Amboseli Serena Safari Lodge"] },
+            { area: "Diani", image: "/images/optimized/diani.webp", alt: "Diani beach coastline", names: ["Baobab Beach Resort & Spa", "Leopard Beach Resort", "Swahili Beach"] },
           ].map((area) => (
             <article key={area.area} className="overflow-hidden border border-navy/10 bg-white">
               <div className="relative aspect-[16/10]">
@@ -163,7 +180,7 @@ export default function Home() {
       </section>
 
       <section className="relative overflow-hidden bg-navy py-16 text-center text-white md:py-20">
-        <Image src="/images/hero-kenya.jpg" alt="" fill sizes="100vw" className="object-cover" />
+        <Image src="/images/optimized/hero-kenya.webp" alt="" fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-navy/45" />
         <div className="relative luxury-container"><p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">Begin your journey</p><h2 className="mx-auto mt-4 max-w-4xl font-heading text-5xl leading-none md:text-7xl">Your Next Extraordinary Journey Begins Here.</h2><p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-white/75">Tell us how you want to travel. Our team will help craft an experience that is entirely yours.</p><Link href="/plan-your-trip" className="luxury-button-gold mt-8">Plan Your Journey</Link></div>
       </section>
