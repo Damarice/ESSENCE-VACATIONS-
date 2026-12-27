@@ -140,15 +140,29 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <div className="mt-8 grid gap-5 border-t border-navy/10 pt-7 text-sm leading-7 text-charcoal/70 md:grid-cols-4">
-          <p><strong className="block text-navy">Naivasha</strong>Osotua Luxury Resort; Enashipai Resort &amp; Spa; Lake Naivasha Sopa Lodge; Lake Naivasha Crescent Camp.</p>
-          <p><strong className="block text-navy">Maasai Mara</strong>Mara Serena Safari Lodge; Basecamp Explorer; Fig Tree Camp; Sarova Mara Game Camp.</p>
-          <p><strong className="block text-navy">Amboseli</strong>Oltukai Lodge; Amboseli Serena Safari Lodge.</p>
-          <p><strong className="block text-navy">Diani</strong>Baobab Beach Resort &amp; Spa; Leopard Beach Resort; Swahili Beach.</p>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { area: "Naivasha", image: "/images/naivasha.jpg", alt: "Naivasha lake and surrounding landscape", names: ["Osotua Luxury Resort", "Enashipai Resort & Spa", "Lake Naivasha Sopa Lodge", "Lake Naivasha Crescent Camp"] },
+            { area: "Maasai Mara", image: "/images/maasai-mara.jpg", alt: "Maasai Mara landscape", names: ["Mara Serena Safari Lodge", "Basecamp Explorer", "Fig Tree Camp", "Sarova Mara Game Camp"] },
+            { area: "Amboseli", image: "/images/amboseli.jpg", alt: "Amboseli wildlife landscape", names: ["Oltukai Lodge", "Amboseli Serena Safari Lodge"] },
+            { area: "Diani", image: "/images/diani.jpg", alt: "Diani beach coastline", names: ["Baobab Beach Resort & Spa", "Leopard Beach Resort", "Swahili Beach"] },
+          ].map((area) => (
+            <article key={area.area} className="overflow-hidden border border-navy/10 bg-white">
+              <div className="relative aspect-[16/10]">
+                <Image src={area.image} alt={area.alt} fill sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="object-cover" />
+              </div>
+              <div className="p-5">
+                <h3 className="font-heading text-3xl text-navy">{area.area}</h3>
+                <ul className="mt-3 space-y-2 text-sm leading-6 text-charcoal/70">
+                  {area.names.map((name) => <li key={name}>{name}</li>)}
+                </ul>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-navy py-24 text-center text-white md:py-32">
+      <section className="relative overflow-hidden bg-navy py-16 text-center text-white md:py-20">
         <Image src="/images/hero-kenya.jpg" alt="" fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-navy/45" />
         <div className="relative luxury-container"><p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">Begin your journey</p><h2 className="mx-auto mt-4 max-w-4xl font-heading text-5xl leading-none md:text-7xl">Your Next Extraordinary Journey Begins Here.</h2><p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-white/75">Tell us how you want to travel. Our team will help craft an experience that is entirely yours.</p><Link href="/plan-your-trip" className="luxury-button-gold mt-8">Plan Your Journey</Link></div>
