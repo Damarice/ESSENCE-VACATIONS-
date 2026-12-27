@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body), Arial, sans-serif;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+body {
+  font-family: var(--font-body), Arial, sans-serif;
+  background: #F5F1E8;
+  color: #252525;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading), Georgia, serif;
+  font-weight: 500;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+@layer components {
+  .luxury-container {
+    @apply mx-auto w-full max-w-[1240px] px-5 md:px-8;
+  }
+
+  .luxury-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-all duration-300;
+  }
+
+  .luxury-button-gold {
+    @apply luxury-button bg-gold text-navy hover:bg-white hover:shadow-subtle;
+  }
+
+  .luxury-button-outline {
+    @apply luxury-button border border-gold text-gold hover:bg-gold hover:text-navy;
+  }
+}
+
+/* Phones: scale every rem-based size down a little (text, spacing, icons). */
+@media (max-width: 639px) {
+  html {
+    font-size: 14px;
+  }
+
+  /* 16px minimum stops iPhones from zooming into a field when you tap it */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+::selection {
+  background: #C9A44C;
+  color: #102B46;
+}
+
+:focus-visible {
+  outline: 2px solid #C9A44C;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
