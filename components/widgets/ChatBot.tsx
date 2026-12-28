@@ -73,7 +73,7 @@ export function ChatBot() {
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [msgs, setMsgs] = useState<Msg[]>([
-    { from: "bot", text: `Jambo! I'm the ${site.name} assistant. Ask me about destinations, the best time to visit or travel styles. I'm an automated helper, and our team is on WhatsApp for anything personal.` },
+    { from: "bot", text: `Jambo! I'm the assistant for ${site.name}. Ask me about destinations, the best time to visit or travel styles. I'm an automated helper, and our team is on WhatsApp for anything personal.` },
   ]);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);

@@ -20,15 +20,18 @@ function upcomingMonths(count = 18) {
   });
 }
 
-export function InquiryForm() {
+export function InquiryForm({ itinerary, destinations }: { itinerary?: string; destinations?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [, setMonths] = useState<string[]>([]);
   const searchParams = useSearchParams();
-  const destinationDefault = searchParams.get("destination") ?? "";
+  const destinationDefault = searchParams.get("destination") ?? destinations ?? "";
   const dateDefault = searchParams.get("date") ?? "";
   const adultsDefault = searchParams.get("adults");
   const childrenDefault = searchParams.get("children");
   const holidayDefault = searchParams.get("holiday") ?? "";
+  const whatsappMessage = itinerary
+    ? `Hello, I'm interested in the ${itinerary}. Please help me plan this safari.`
+    : undefined;
   useEffect(() => { setMonths(upcomingMonths()); }, []);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -44,7 +47,8 @@ export function InquiryForm() {
       firstName: g("firstName"), lastName: g("lastName"), email: g("email"), phone: g("phone"),
       travelers: `${Number(g("adults") || 0) + Number(g("children") || 0)} (${g("adults") || "0"} adults, ${g("children") || "0"} children)`,
       month: g("month"), duration: g("duration"), styles: f.getAll("styles").map(String), destinations: g("destinations"),
-      budget: g("budget"), message: g("message"),
+      budget: g("budget"),
+      message: [itinerary ? `Itinerary: ${itinerary}` : "", g("message")].filter(Boolean).join("\n\n"),
     };
     setStatus("sending");
     const res = await submitInquiry(payload);
@@ -53,16 +57,17 @@ export function InquiryForm() {
   }
 
   const fallback = (
-    <>Please email <a className="underline" href={`mailto:${site.email}`}>{site.email}</a> or <a className="underline" href={whatsappLink()} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>.</>
+    <>Please email <a className="underline" href={`mailto:${site.email}`}>{site.email}</a> or <a className="underline" href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>.</>
   );
 
   return (
-    <form onSubmit={onSubmit} className="space-y-6" aria-label="Plan your trip inquiry form">
+    <form onSubmit={onSubmit} className="space-y-6" aria-label={itinerary ? `Inquiry for ${itinerary}` : "Plan your trip inquiry form"}>
+      {itinerary && <p className="border-l-2 border-gold bg-white px-4 py-3 text-sm text-navy">Enquiry about: <span className="font-semibold">{itinerary}</span></p>}
       <div className="grid gap-6 sm:grid-cols-2">
         <div><label className={label} htmlFor="firstName">First Name</label><input id="firstName" name="firstName" required autoComplete="given-name" className={field} /></div>
         <div><label className={label} htmlFor="lastName">Last Name</label><input id="lastName" name="lastName" required autoComplete="family-name" className={field} /></div>
         <div><label className={label} htmlFor="email">Email</label><input id="email" name="email" type="email" required autoComplete="email" className={field} /></div>
-        <div><label className={label} htmlFor="phone">Phone</label><input id="phone" name="phone" type="tel" autoComplete="tel" className={field} /></div>
+        <div><label className={label} htmlFor="phone">Phone / WhatsApp</label><input id="phone" name="phone" type="tel" autoComplete="tel" className={field} /></div>
         <div><label className={label} htmlFor="adults">Adults</label><input id="adults" name="adults" type="number" min={1} required defaultValue={adultsDefault ?? "2"} className={field} /></div>
         <div><label className={label} htmlFor="children">Children</label><input id="children" name="children" type="number" min={0} required defaultValue={childrenDefault ?? "0"} className={field} /></div>
         <div><label className={label} htmlFor="month">Travel Date / Month</label><input id="month" name="month" type={dateDefault ? "date" : "text"} defaultValue={dateDefault || ""} placeholder="Preferred travel date or month" className={field} /></div>
@@ -83,7 +88,7 @@ export function InquiryForm() {
         </div>
       </fieldset>
       <div><label className={label} htmlFor="destinations">Destinations</label><input id="destinations" name="destinations" defaultValue={destinationDefault} placeholder="e.g. Maasai Mara, Diani" className={field} /></div>
-      <div><label className={label} htmlFor="message">Message</label><textarea id="message" name="message" rows={5} className={field} /></div>
+      <div><label className={label} htmlFor="message">Additional requests</label><textarea id="message" name="message" rows={5} className={field} /></div>
 
       {/* Honeypot (hidden from people) */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
@@ -95,7 +100,7 @@ export function InquiryForm() {
         <button type="submit" disabled={status === "sending"} className="inline-flex items-center justify-center gap-2 bg-terracotta px-7 py-4 text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#8f4e30] disabled:cursor-not-allowed disabled:opacity-60">
           <Send className="h-4 w-4" aria-hidden />{status === "sending" ? "Sending…" : "Start Planning"}
         </button>
-        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 border border-forest px-7 py-4 text-sm uppercase tracking-[0.2em] text-forest transition-colors hover:bg-forest hover:text-cream">
+        <a href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 border border-forest px-7 py-4 text-sm uppercase tracking-[0.2em] text-forest transition-colors hover:bg-forest hover:text-cream">
           <MessageCircle className="h-4 w-4" aria-hidden />WhatsApp Us
         </a>
       </div>

@@ -63,7 +63,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       <button type="button" onClick={next} aria-label="Next slide" className="absolute right-3 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/60 bg-navy/20 text-white backdrop-blur sm:flex">
         <ChevronRight className="h-5 w-5" aria-hidden />
       </button>
-      <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 gap-2" role="group" aria-label="Choose slide">
+      <div className="absolute bottom-12 left-1/2 z-20 flex -translate-x-1/2 gap-2" role="group" aria-label="Choose slide">
         {slides.map((item, slideIndex) => (
           <button key={item.image} type="button" onClick={() => setIndex(slideIndex)} aria-label={`Go to slide ${slideIndex + 1}: ${item.title}`} aria-current={slideIndex === index} className="h-8 w-8 p-2">
             <span className={`block h-[2px] w-full ${slideIndex === index ? "bg-gold" : "bg-white/55"}`} />

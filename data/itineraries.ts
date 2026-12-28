@@ -1,8 +1,26 @@
 import { images } from "./images";
 export interface Itinerary {
-  slug: string; title: string; days: number; summary: string; image: string;
-  destinations: string[]; experiences: string[]; plan: { title: string; text: string }[];
+  slug: string; title: string; days: number; nights?: number; summary: string; image: string; imageAlt?: string;
+  destinations: string[]; experiences: string[]; plan: ItineraryDay[];
+  route?: string; startingPrice?: string; ctaLabel?: string;
+  highlights?: { title: string; description: string }[];
+  gallery?: { src: string; alt: string }[];
+  pricing?: {
+    explanation: string;
+    note: string;
+    residentsNote: string;
+    rates: { season: string; fourPlus: string; twoGuests: string; singleSupplement: string }[];
+  };
+  inclusions?: string[];
+  exclusions?: string[];
 }
+export interface ItineraryDay {
+  title: string;
+  text: string;
+  details?: string[];
+  overnight?: string;
+}
+
 export const itineraries: Itinerary[] = [
   { slug: "nairobi-maasai-mara", title: "Nairobi & Maasai Mara", days: 4, image: images.itineraries.maraSafari,
     summary: "A first safari in Kenya's most famous reserve, with a taste of Nairobi.",
@@ -93,5 +111,119 @@ export const itineraries: Itinerary[] = [
       { title: "Naivasha", text: "Lake and scenic Rift Valley experiences." }, { title: "Nakuru", text: "Park wildlife and viewpoint exploration." },
       { title: "Return", text: "Optional scenic stops and return transfer." },
     ] },
+  {
+    slug: "7-days-classic-kenya-luxury-safari",
+    title: "7 Days / 6 Nights Classic Kenya Luxury Safari",
+    days: 7,
+    nights: 6,
+    image: "/images/authentic/safari-elephants.webp",
+    imageAlt: "Elephants and calves crossing open savannah",
+    summary: "Experience the ultimate Kenyan adventure with The Essence Vacations. From the snow-capped backdrop of Mount Kilimanjaro in Amboseli to the scenic waters of Lake Naivasha and the world-famous plains of the Maasai Mara, this curated journey blends thrilling wildlife encounters with handpicked luxury stays.",
+    destinations: ["amboseli", "naivasha", "maasai-mara"],
+    experiences: ["safari", "wildlife", "adventure"],
+    route: "Amboseli – Lake Naivasha – Maasai Mara",
+    startingPrice: "USD 1,850 per person sharing",
+    ctaLabel: "Explore This Safari",
+    gallery: [
+      { src: "/images/authentic/safari-elephants.webp", alt: "Elephants and calves crossing open savannah" },
+      { src: "/images/authentic/lake-boat-excursion.webp", alt: "A group wearing life jackets aboard a boat on a lake" },
+      { src: "/images/authentic/safari-lion.webp", alt: "Lion walking through open grassland with a safari vehicle nearby" },
+      { src: "/images/authentic/safari-evening.webp", alt: "Open-air dinner and campfire at a safari lodge after sunset" },
+    ],
+    highlights: [
+      { title: "Amboseli National Park", description: "Iconic elephant herds set against sweeping views of Mount Kilimanjaro." },
+      { title: "Lake Naivasha & Crescent Island", description: "A scenic boat safari and guided walking tour among giraffes, zebras and antelopes." },
+      { title: "Hell's Gate National Park", description: "Dramatic cliffs, geothermal gorges and optional cycling adventures." },
+      { title: "Maasai Mara National Reserve", description: "Big Five game drives across the reserve." },
+      { title: "Handpicked luxury stays", description: "Hunter's Luxury Manor, Osotua Luxury Resort and PrideInn Mara Camp & Cottages." },
+    ],
+    pricing: {
+      explanation: "Rates are indicative for international non-resident guests travelling in a private 4x4 Safari Land Cruiser and include full-board accommodation, park fees and guided game drives.",
+      note: "Peak-season rates reflect higher seasonal lodge tariffs and the Maasai Mara National Reserve high-season entry fee (USD 200 per adult/day vs. USD 100 in green season).",
+      residentsNote: "East African citizens and residents should contact The Essence Vacations for a tailored KES quotation.",
+      rates: [
+        { season: "Green / Low Season (Jan 1 – Jun 30)", fourPlus: "From USD 1,850", twoGuests: "From USD 2,200", singleSupplement: "+ USD 380" },
+        { season: "Peak / Migration Season (Jul 1 – Dec 31)", fourPlus: "From USD 2,150", twoGuests: "From USD 2,520", singleSupplement: "+ USD 480" },
+      ],
+    },
+    plan: [
+      {
+        title: "Arrival at JKIA and transfer to Amboseli",
+        text: "Meet your safari guide at Jomo Kenyatta International Airport for a personalised briefing, then drive south across the Athi Plains towards Amboseli.",
+        details: [
+          "Check in at Hunter's Luxury Manor.",
+          "Enjoy lunch and relax by the pool before an introductory afternoon game drive.",
+        ],
+        overnight: "Hunter's Luxury Manor, Amboseli — full board.",
+      },
+      {
+        title: "Full-day game drive in Amboseli National Park",
+        text: "Wake to sunrise views of Mount Kilimanjaro and set off on an early morning game drive.",
+        details: [
+          "Explore Amboseli's swamps and open plains, known for elephants, lions, cheetahs, buffaloes and more than 400 bird species.",
+          "Enjoy a picnic lunch inside the park, then return to the manor for sundowners and dinner.",
+        ],
+        overnight: "Hunter's Luxury Manor, Amboseli — full board.",
+      },
+      {
+        title: "Amboseli to Lake Naivasha and Crescent Island Walk",
+        text: "Drive northwest into the Great Rift Valley, pausing at the viewpoint for panoramic photos.",
+        details: [
+          "Check in at Osotua Luxury Resort and enjoy lunch.",
+          "Take a boat ride on Lake Naivasha to spot hippos and fish eagles, then visit Crescent Island for a guided walk among giraffes, waterbucks and zebras.",
+        ],
+        overnight: "Osotua Luxury Resort, Naivasha — full board.",
+      },
+      {
+        title: "Hell's Gate National Park adventure",
+        text: "After breakfast, explore Hell's Gate's dramatic cliffs, volcanic plugs and geothermal steam vents by safari vehicle or on an optional guided bicycle ride.",
+        details: [
+          "Return to Osotua Luxury Resort for lunch and time to relax by the pools.",
+          "An optional visit to Olkaria Geothermal Spa is available.",
+        ],
+        overnight: "Osotua Luxury Resort, Naivasha — full board.",
+      },
+      {
+        title: "Lake Naivasha to Maasai Mara National Reserve",
+        text: "Depart Naivasha after breakfast and travel through the Great Rift Valley via Narok, ascending into the Maasai Mara.",
+        details: [
+          "Check in at PrideInn Mara Camp & Cottages and enjoy lunch.",
+          "Set out on an afternoon game drive in search of the Big Five.",
+        ],
+        overnight: "PrideInn Mara Camp & Cottages, Maasai Mara — full board.",
+      },
+      {
+        title: "Full-day Maasai Mara safari experience",
+        text: "Explore the Maasai Mara ecosystem with morning and afternoon game drives, or choose a full-day expedition with a bush picnic lunch.",
+        details: [
+          "Look for lions, leopards, cheetahs, elephants, rhinos and plains game across the Mara.",
+          "Optional experiences include an early morning hot-air balloon safari or a cultural visit to a traditional Maasai village.",
+        ],
+        overnight: "PrideInn Mara Camp & Cottages, Maasai Mara — full board.",
+      },
+      {
+        title: "Maasai Mara to Nairobi",
+        text: "Enjoy a sunrise breakfast overlooking the Talek River, check out and begin the return drive to Nairobi.",
+        details: ["Drop-off at your city hotel or Jomo Kenyatta International Airport for your onward departure."],
+      },
+    ],
+    inclusions: [
+      "All airport transfers, including JKIA pick-up and drop-off.",
+      "Six nights' luxury accommodation: two nights in Amboseli, two nights in Naivasha and two nights in the Maasai Mara.",
+      "Full-board meals: breakfast, lunch and dinner.",
+      "Private transport in a custom 4x4 Safari Land Cruiser with a pop-up roof.",
+      "Services of an experienced, English-speaking professional driver-guide.",
+      "Park and conservancy entrance fees for Amboseli, Crescent Island, Hell's Gate and the Maasai Mara.",
+      "Lake Naivasha boat transfer to Crescent Island.",
+      "Bottled drinking water during game drives.",
+    ],
+    exclusions: [
+      "International flights and Kenyan Electronic Travel Authorisation (eTA).",
+      "Optional activities, including hot-air balloon safari, Maasai village visit, Hell's Gate bicycle hire and Olkaria Spa entry.",
+      "Alcoholic and soft beverages at lodges and camps.",
+      "Travel and medical insurance.",
+      "Personal expenses, laundry and gratuities.",
+    ],
+  },
 ];
 export const getItinerary = (slug: string) => itineraries.find((i) => i.slug === slug);

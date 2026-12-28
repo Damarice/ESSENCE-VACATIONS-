@@ -1,6 +1,6 @@
 export const site = {
-  name: "ESSENCE VACATIONS",
-  shortName: "Essence Vacations",
+  name: "The Essence Vacations",
+  shortName: "The Essence Vacations",
   legalName: "THE ESSENCE VACATIONS & EVENTS LTD",
   tagline: "Bespoke journeys across Kenya and beyond",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://theessencevacations.com",

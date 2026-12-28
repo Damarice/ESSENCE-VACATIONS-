@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { HeroSlider } from "@/components/hero/HeroSlider";
+import { TravelMomentsGallery } from "@/components/home/TravelMomentsGallery";
 import { TravelSearch } from "@/components/forms/TravelSearch";
 import { heroSlides } from "@/data/hero";
 import { getDestination } from "@/data/destinations";
@@ -10,7 +11,7 @@ import { getItinerary } from "@/data/itineraries";
 
 const featuredDestinationSlugs = ["maasai-mara", "amboseli", "samburu", "diani", "zanzibar", "naivasha", "serengeti", "ngorongoro-crater"];
 const experienceSlugs = ["safari", "beach", "lakefront-scenic-getaways", "mountain", "cultural-heritage", "baecations"];
-const itinerarySlugs = ["signature-journey-kenya-heartland", "east-africa-grand-safari", "coastal-escape-to-diani-beach", "great-rift-valley-getaway"];
+const itinerarySlugs = ["7-days-classic-kenya-luxury-safari", "signature-journey-kenya-heartland", "east-africa-grand-safari", "coastal-escape-to-diani-beach", "great-rift-valley-getaway"];
 const destinationCountries: Record<string, string> = {
   "maasai-mara": "Kenya", amboseli: "Kenya", samburu: "Kenya", diani: "Kenya",
   zanzibar: "Tanzania", naivasha: "Kenya", serengeti: "Tanzania", "ngorongoro-crater": "Tanzania",
@@ -54,10 +55,38 @@ export default function Home() {
           <Image src="/images/optimized/intro-photo.webp" alt="African landscape and journey" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">Welcome to Essence Vacations</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">Welcome to The Essence Vacations</p>
           <h2 className="mt-4 font-heading text-5xl leading-[0.95] text-navy md:text-6xl">More Than a Journey. A Connection to Africa.</h2>
-          <p className="mt-7 text-base leading-8 text-charcoal/75">At Essence Vacations, we believe a journey should be more than a trip—it should be a profound and personalized immersion into the heart of a destination. We curate bespoke, luxury escapes that awaken your senses and redefine what it means to truly explore. From the majestic sweep of the African savannah to the remote tranquility of the Indian Ocean, we don&apos;t just show you the world; we connect you to its soul.</p>
+          <p className="mt-7 text-base leading-8 text-charcoal/75">At The Essence Vacations, we believe a journey should be more than a trip—it should be a profound and personalized immersion into the heart of a destination. We curate bespoke, luxury escapes that awaken your senses and redefine what it means to truly explore. From the majestic sweep of the African savannah to the remote tranquility of the Indian Ocean, we don&apos;t just show you the world; we connect you to its soul.</p>
           <Link href="/about" className="luxury-button-outline mt-8">Learn More</Link>
+        </div>
+      </section>
+
+      <TravelMomentsGallery />
+
+      <section className="bg-ivory py-16 md:py-24" aria-labelledby="team-introduction-heading">
+        <div className="luxury-container grid items-center gap-8 md:grid-cols-[1.05fr_.95fr] md:gap-16">
+          <div className="aspect-[4/3] rounded-xl bg-white p-3 sm:p-4">
+            <div className="relative h-full w-full overflow-hidden rounded-lg">
+              <Image
+                src="/images/team/the-essence-team.jpeg"
+                alt="Group portrait shared for The Essence Vacations team introduction"
+                fill
+                sizes="(min-width:768px) 50vw, 100vw"
+                loading="lazy"
+                className="object-contain object-top"
+              />
+            </div>
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">Meet the people behind our journeys</p>
+            <h2 id="team-introduction-heading" className="mt-3 font-heading text-4xl leading-tight text-navy md:text-5xl">The People Behind The Essence</h2>
+            <p className="mt-4 font-heading text-xl leading-relaxed text-safari md:text-2xl">One Vision. A Passion for Travel. A Commitment to Meaningful Experiences.</p>
+            <p className="mt-5 text-sm leading-7 text-charcoal/75 md:text-base">At The Essence Vacations, every journey begins with a personal touch. As a founder-led travel company, we believe in understanding our clients, paying attention to the details and creating experiences that matter.</p>
+            <Link href="/about" className="mt-7 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-navy transition-colors hover:text-gold">
+              Learn more about our story <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -104,7 +133,7 @@ export default function Home() {
 
       <section className="bg-ivory py-20 md:py-28">
         <div className="luxury-container grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
-          <div><p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">Why Essence</p><h2 className="mt-3 font-heading text-5xl text-navy md:text-6xl">The Difference in Every Detail</h2></div>
+          <div><p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">The Essence Vacations Difference</p><h2 className="mt-3 font-heading text-5xl text-navy md:text-6xl">The Difference in Every Detail</h2></div>
           <div className="grid gap-px bg-navy/15 sm:grid-cols-3">
             {[
               ["01", "Authentic Craftsmanship", "Bespoke journeys thoughtfully designed around each traveller's interests, preferences and pace."],
@@ -123,7 +152,14 @@ export default function Home() {
           {featuredItineraries.map((itinerary) => (
             <Link key={itinerary.slug} href={`/itineraries/${itinerary.slug}`} className="group grid overflow-hidden border border-navy/10 bg-white sm:grid-cols-[.85fr_1fr]">
               <div className="relative min-h-64"><Image src={itineraryImages[itinerary.slug] ?? itinerary.image} alt={itinerary.title} fill sizes="(min-width:768px) 25vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" /></div>
-              <div className="p-6 sm:p-8"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">{itinerary.days} Days</p><h3 className="mt-3 font-heading text-3xl text-navy">{itinerary.title}</h3><p className="mt-4 text-sm leading-7 text-charcoal/70">{itinerary.summary}</p><span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-navy">View Journey <ArrowRight className="h-4 w-4" /></span></div>
+              <div className="p-6 sm:p-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">{itinerary.days} Days{itinerary.nights ? ` / ${itinerary.nights} Nights` : ""}</p>
+                <h3 className="mt-3 font-heading text-3xl text-navy">{itinerary.title}</h3>
+                <p className="mt-4 text-sm leading-7 text-charcoal/70">{itinerary.summary}</p>
+                {itinerary.route && <p className="mt-4 text-sm font-medium text-navy">{itinerary.route}</p>}
+                {itinerary.startingPrice && <p className="mt-2 text-sm font-semibold text-navy">Starting from {itinerary.startingPrice}</p>}
+                <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-navy">{itinerary.ctaLabel ?? "View Journey"} <ArrowRight className="h-4 w-4" /></span>
+              </div>
             </Link>
           ))}
         </div>
@@ -133,7 +169,7 @@ export default function Home() {
         <div className="grid lg:grid-cols-2">
           <div className="relative min-h-[420px] lg:min-h-[620px]"><Image src="/images/optimized/honeymoon.webp" alt="Intimate romantic getaway" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" /></div>
           <div className="flex items-center px-5 py-16 md:px-12 lg:px-16">
-            <div className="max-w-xl"><p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">Baecations & intimate getaways</p><h2 className="mt-4 font-heading text-5xl leading-none md:text-6xl">Where Luxury Meets Romance — Exclusively by Essence Vacations.</h2>
+            <div className="max-w-xl"><p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">Baecations & intimate getaways</p><h2 className="mt-4 font-heading text-5xl leading-none md:text-6xl">Where Luxury Meets Romance — Exclusively by The Essence Vacations.</h2>
               <p className="mt-6 text-sm leading-7 text-white/75">Sunset boat rides on Lake Naivasha, Crescent Island couples walks, candlelit lakeside dinners and thoughtfully selected romantic accommodation.</p>
               <div className="mt-7 grid gap-3 text-sm text-white/85 sm:grid-cols-2"><span>1-Night Intimate Getaway</span><span>2-Night Luxury Baecation Experience</span></div>
               <Link href="/plan-your-trip?destination=Naivasha&holiday=Honeymoon" className="luxury-button-gold mt-8">Enquire About a Baecation</Link>
