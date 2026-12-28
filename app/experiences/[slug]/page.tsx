@@ -17,7 +17,7 @@ export function generateStaticParams() { return experiences.map((e) => ({ slug: 
 export async function generateMetadata({ params }: P) {
   const e = getExperience((await params).slug);
   if (!e) return {};
-  return buildMeta({ title: `${e.name} in Kenya`, description: `${e.tagline}. ${e.description.split(". ")[0]}.`, path: `/experiences/${e.slug}`, image: e.image });
+  return buildMeta({ title: e.name, description: `${e.tagline}. ${e.description.split(". ")[0]}.`, path: `/experiences/${e.slug}`, image: e.image });
 }
 export default async function Page({ params }: P) {
   const e = getExperience((await params).slug);
@@ -25,10 +25,10 @@ export default async function Page({ params }: P) {
   const dests = e.destinations.map((s) => getDestination(s)).filter((d) => !!d);
   return (
     <>
-      <PageHero full title={e.name} eyebrow="Experiences" image={e.image} label={e.name} description={e.tagline}><ButtonLink href="/plan-your-trip">Plan Your Trip</ButtonLink></PageHero>
+      <PageHero full title={e.name} eyebrow="Experiences" image={e.image} imageAlt={e.imageAlt} label={e.name} description={e.tagline}><ButtonLink href="/plan-your-trip">Plan Your Trip</ButtonLink></PageHero>
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-2 md:px-8 md:py-28">
-        <Reveal><h2 className="text-4xl text-forest md:text-5xl">{e.name} in Kenya</h2><p className="mt-6 text-xl leading-relaxed text-charcoal/80">{e.description}</p></Reveal>
-        <Reveal delay={0.1}><h3 className="mb-4 text-xs uppercase tracking-[0.3em] text-terracotta">Highlights</h3>
+        <Reveal><h2 className="text-4xl text-navy md:text-5xl">{e.name}</h2><p className="mt-6 text-xl leading-relaxed text-charcoal/80">{e.description}</p></Reveal>
+        <Reveal delay={0.1}><h3 className="mb-4 text-xs uppercase tracking-[0.3em] text-safari">Highlights</h3>
           <ul className="space-y-4">{e.highlights.map((h) => <li key={h} className="flex gap-3 text-xl"><Check className="mt-1 h-5 w-5 shrink-0 text-forest" aria-hidden />{h}</li>)}</ul></Reveal>
       </section>
       <section className="bg-sand/30 py-20 md:py-28">

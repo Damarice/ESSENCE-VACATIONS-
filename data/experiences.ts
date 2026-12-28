@@ -1,12 +1,12 @@
 import { images } from "./images";
 export interface Experience {
   slug: string; name: string; tagline: string; description: string; image: string;
-  highlights: string[]; destinations: string[]; theme: string;
+  highlights: string[]; destinations: string[]; theme: string; imageAlt?: string;
 }
 export const experiences: Experience[] = [
   { slug: "safari", name: "Safari", tagline: "Game drives across Kenya's great reserves", image: images.experiences.safari, theme: "Safari",
     description: "Kenya is the birthplace of the classic safari. Travel through savannah, river plains and arid north with expert local guides, from the Maasai Mara to Amboseli, Tsavo and Samburu.",
-    highlights: ["Morning and afternoon game drives", "Bush breakfasts and sundowners", "Optional balloon safaris in the Mara", "Private or small-group vehicles"], destinations: ["maasai-mara", "amboseli", "tsavo", "samburu"] },
+    highlights: ["Morning and afternoon game drives", "Bush breakfasts and sundowners", "Optional balloon safaris in the Mara", "Private or small-group vehicles", "Group-joining options can be discussed around dates and availability"], destinations: ["maasai-mara", "amboseli", "tsavo", "samburu"] },
   { slug: "beach", name: "Beach Escapes", tagline: "Warm Indian Ocean days on the Kenya coast", image: images.experiences.beachHoliday, theme: "Beach",
     description: "From the white sands of Diani to the reefs of Watamu and the dhows of Lamu, Kenya's coast is a natural finish to any safari or a destination in its own right.",
     highlights: ["Snorkelling and diving", "Dhow sailing", "Kite-surfing and paddleboarding", "Swahili food and culture"], destinations: ["diani", "watamu", "kilifi", "malindi", "lamu"] },
@@ -35,7 +35,13 @@ export const experiences: Experience[] = [
     description: "Explore Kenya's communities, historic towns and living heritage through locally guided experiences.",
     highlights: ["Community encounters", "Historic walking tours", "Coastal heritage", "Local food and craft"], destinations: ["nairobi", "maasai-mara", "lamu", "mombasa"] },
   { slug: "baecations", name: "Baecations & Intimate Getaways", tagline: "Thoughtfully intimate journeys for two", image: images.experiences.honeymoon, theme: "Honeymoon",
-    description: "Celebrate shared time through private, romantic journeys shaped around privacy, pace and meaningful moments.",
-    highlights: ["Private safari experiences", "Coastal retreats", "Romantic dining", "Sunset and lake experiences"], destinations: ["naivasha", "maasai-mara", "diani", "lamu"] },
+    description: "Celebrate shared time through private, romantic journeys shaped around privacy, pace and meaningful moments. Optional celebratory room décor can be discussed in advance and confirmed with the accommodation.",
+    highlights: ["Private safari experiences", "Coastal retreats", "Romantic dining", "Sunset and lake experiences", "Optional celebratory room décor, subject to confirmation"], destinations: ["naivasha", "maasai-mara", "diani", "lamu"] },
+  { slug: "corporate-retreats", name: "Corporate Retreats & Team Building", tagline: "Considered travel for teams and organisations", image: "/images/authentic/group-at-stay.webp", theme: "Corporate",
+    description: "We help plan corporate retreats and team-building trips around each group's objectives, size, preferred setting and pace. Accommodation, transport and activities are discussed as part of the itinerary and confirmed before booking.",
+    highlights: ["Retreat planning shaped around group objectives", "Team-building activities arranged by request", "Flexible time for meetings and downtime", "Accommodation and transport coordination"], destinations: ["nairobi", "naivasha", "nanyuki", "diani"], imageAlt: "A group of travellers gathered outside an accommodation" },
+  { slug: "luxury-stays-and-concierge", name: "Luxury Stays & Concierge", tagline: "Thoughtful details, from stay to onward travel", image: "/images/authentic/safari-evening.webp", theme: "Luxury Stays",
+    description: "We assist with hotel reservations and personalised concierge planning across Kenya and selected East African destinations. Fine dining, curated experiences and optional flight or helicopter transfers can be explored where available; provider availability and final arrangements are confirmed before booking.",
+    highlights: ["Hotel reservations across Kenya and selected East Africa destinations", "Personalised concierge support", "Fine dining and curated destination experiences", "Optional flight or helicopter transfer coordination, subject to availability"], destinations: ["nairobi", "maasai-mara", "diani", "arusha", "kigali"], imageAlt: "Open-air dinner and campfire at a safari lodge after sunset" },
 ];
 export const getExperience = (slug: string) => experiences.find((e) => e.slug === slug);

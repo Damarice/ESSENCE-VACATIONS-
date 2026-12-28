@@ -25,7 +25,7 @@ export default async function Page({ params }: P) {
       <article className="mx-auto max-w-3xl px-5 py-20 md:py-28">
         <p className="mb-10 text-2xl italic leading-relaxed text-forest">{a.excerpt}</p>
         <div className="space-y-6 text-xl leading-[1.8] text-charcoal/85">{a.body.map((p) => <p key={p}>{p}</p>)}</div>
-        <Link href="/journal" className="mt-12 inline-flex items-center gap-2 uppercase tracking-[0.2em] text-forest hover:text-terracotta"><ArrowLeft className="h-4 w-4" aria-hidden />All articles</Link>
+        <Link href="/journal" className="mt-12 inline-flex items-center gap-2 uppercase tracking-[0.2em] text-forest hover:text-safari"><ArrowLeft className="h-4 w-4" aria-hidden />All articles</Link>
       </article>
       <section className="mx-auto max-w-7xl px-5 pb-20 md:px-8"><h2 className="mb-8 text-3xl text-forest">Keep reading</h2>
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{more.map((m) => <JournalCard key={m.slug} a={m} />)}</div></section>

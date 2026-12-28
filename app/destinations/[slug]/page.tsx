@@ -22,7 +22,7 @@ export function generateStaticParams() { return destinations.map((d) => ({ slug:
 export async function generateMetadata({ params }: P) {
   const d = getDestination((await params).slug);
   if (!d) return {};
-  return buildMeta({ title: `${d.name} Tours & Travel Guide`, description: `${d.shortDescription} Plan your ${d.name} trip with a tailor-made Kenya itinerary.`, path: `/destinations/${d.slug}`, image: d.image });
+  return buildMeta({ title: `${d.name} Tours & Travel Guide`, description: `${d.shortDescription} Plan a tailor-made journey to ${d.name}.`, path: `/destinations/${d.slug}`, image: d.image });
 }
 
 export default async function Page({ params }: P) {
@@ -30,32 +30,36 @@ export default async function Page({ params }: P) {
   if (!d) notFound();
   const nearby = d.nearbyDestinations.map((s) => getDestination(s)).filter((x) => !!x);
   const matched = itineraries.filter((i) => i.destinations.includes(d.slug));
-  const suggested = matched.length ? matched : itineraries.filter((i) => ["kenya-safari-coast", "nairobi-maasai-mara"].includes(i.slug));
+  const suggested = matched;
   const exps = experiences.filter((e) => d.experiences.some((x) => e.theme === x || e.name.startsWith(x)) || e.destinations.includes(d.slug));
-  const gallery = [d.image, themeImage[d.theme], images.landscape];
+  const gallery = [
+    { src: d.image, alt: d.imageAlt ?? "" },
+    { src: themeImage[d.theme], alt: "" },
+    { src: images.landscape, alt: "" },
+  ];
   return (
     <>
-      <PageHero full title={d.name} eyebrow={`${d.region} · Kenya`} image={d.image} label={d.name} description={d.shortDescription}>
+      <PageHero full title={d.name} eyebrow={`${d.region} · ${d.country ?? "Kenya"}`} image={d.image} imageAlt={d.imageAlt} label={d.name} description={d.shortDescription}>
         <ButtonLink href="/plan-your-trip">Plan Your Trip</ButtonLink>
       </PageHero>
 
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-12 md:px-8 md:py-28">
         <Reveal className="md:col-span-7">
-          <h2 className="text-4xl text-forest md:text-5xl">Discover {d.name}</h2>
+          <h2 className="text-4xl text-navy md:text-5xl">Discover {d.name}</h2>
           <p className="mt-6 text-xl leading-relaxed text-charcoal/80">{d.description}</p>
-          <h3 className="mt-10 text-2xl text-forest">Why visit</h3>
+          <h3 className="mt-10 text-2xl text-navy">Why visit</h3>
           <p className="mt-3 text-xl leading-relaxed text-charcoal/80">{d.whyVisit}</p>
         </Reveal>
         <Reveal delay={0.1} className="md:col-span-5">
           <dl className="space-y-6 border border-sand bg-white p-8">
-            <div><dt className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-terracotta"><Clock className="h-4 w-4" aria-hidden />Suggested duration</dt><dd className="mt-1 text-xl">{d.suggestedDuration}</dd></div>
-            <div><dt className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-terracotta"><CalendarDays className="h-4 w-4" aria-hidden />Best time to visit</dt><dd className="mt-1 text-xl">{d.bestTime}</dd></div>
-            <div><dt className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-terracotta"><MapPin className="h-4 w-4" aria-hidden />Region</dt><dd className="mt-1 text-xl">{d.region}</dd></div>
+            <div><dt className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-safari"><Clock className="h-4 w-4" aria-hidden />Suggested duration</dt><dd className="mt-1 text-xl">{d.suggestedDuration}</dd></div>
+            <div><dt className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-safari"><CalendarDays className="h-4 w-4" aria-hidden />Best time to visit</dt><dd className="mt-1 text-xl">{d.bestTime}</dd></div>
+            <div><dt className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-safari"><MapPin className="h-4 w-4" aria-hidden />Region</dt><dd className="mt-1 text-xl">{d.region}</dd></div>
           </dl>
         </Reveal>
       </section>
 
-      <section className="bg-forest py-20 md:py-28">
+      <section className="bg-navy py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <SectionHeading light eyebrow="Things to Do" title={`Experiences in ${d.name}`} />
           <ul className="grid gap-x-12 gap-y-5 md:grid-cols-2">
@@ -76,18 +80,18 @@ export default async function Page({ params }: P) {
       <section className="mx-auto max-w-7xl px-5 pb-20 md:px-8">
         <SectionHeading eyebrow="Gallery" title={`${d.name} in Pictures`} />
         <div className="grid gap-4 md:grid-cols-3">
-          {gallery.map((src, i) => (
-            <Reveal key={src} delay={i * 0.06}><div className="relative aspect-[4/3] overflow-hidden bg-sand/40"><SmartImage src={src} alt={`${d.name} gallery ${i + 1}`} label={d.name} sizes="(min-width:768px) 33vw, 100vw" /></div></Reveal>
+          {gallery.map((photo, i) => (
+            <Reveal key={photo.src} delay={i * 0.06}><div className="relative aspect-[4/3] overflow-hidden bg-sand/40"><SmartImage src={photo.src} alt={photo.alt} label={d.name} sizes="(min-width:768px) 33vw, 100vw" /></div></Reveal>
           ))}
         </div>
       </section>
 
-      <section className="bg-sand/30 py-20 md:py-28">
+      {suggested.length > 0 && <section className="bg-sand/30 py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <SectionHeading eyebrow="Itineraries" title={matched.length ? `Journeys Including ${d.name}` : `Journeys That Can Include ${d.name}`} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{suggested.map((i) => <ItineraryCard key={i.slug} i={i} />)}</div>
         </div>
-      </section>
+      </section>}
 
       <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
         <SectionHeading eyebrow="Nearby" title="Nearby Destinations" />

@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { site } from "@/data/site";
 import type { NavItem } from "@/lib/nav";
@@ -14,6 +14,7 @@ export function Navbar({ items }: { items: NavItem[] }) {
   const [open, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileSub, setMobileSub] = useState<string | null>(null);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     setOpen(false);
@@ -27,7 +28,13 @@ export function Navbar({ items }: { items: NavItem[] }) {
   }, [open]);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpenMenu(null); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpenMenu(null);
+        setOpen(false);
+        setMobileSub(null);
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
@@ -65,14 +72,14 @@ export function Navbar({ items }: { items: NavItem[] }) {
                   aria-current={active(item.href) ? "page" : undefined}
                   aria-haspopup={hasMenu ? "true" : undefined}
                   aria-expanded={hasMenu ? isOpen : undefined}
-                  className={`flex items-center gap-1 py-7 text-[0.66rem] font-semibold uppercase tracking-[0.14em] transition-colors hover:text-gold ${active(item.href) || isOpen ? "text-gold" : ""}`}
+                  className={`flex items-center gap-1 py-7 text-xs font-semibold uppercase tracking-[0.12em] transition-colors hover:text-safari ${active(item.href) || isOpen ? "text-safari underline decoration-gold underline-offset-8" : "text-navy"}`}
                 >
                   {item.label}
                   {hasMenu && <ChevronDown className={`h-3 w-3 transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden />}
                 </Link>
                 <AnimatePresence>
                   {hasMenu && isOpen && (
-                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.2 }} className="absolute left-1/2 top-full -translate-x-1/2">
+                    <motion.div initial={reduceMotion ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: reduceMotion ? 0 : 0.2 }} className="absolute left-1/2 top-full -translate-x-1/2">
                       <ul className="max-h-[70vh] min-w-[17rem] overflow-y-auto border-t-2 border-gold bg-navy px-5 py-4 text-white shadow-luxury">
                         {item.menu!.map((menuItem) => (
                           <li key={menuItem.href}>
@@ -92,7 +99,7 @@ export function Navbar({ items }: { items: NavItem[] }) {
 
         <div className="flex items-center gap-3">
           <Link href="/plan-your-trip" className="hidden bg-gold px-5 py-3 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-navy transition-colors hover:bg-white md:inline-block">Plan Your Journey</Link>
-          <button type="button" className="p-2 xl:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((value) => !value)}>
+          <button type="button" className="p-2.5 xl:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((value) => !value)}>
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
@@ -100,7 +107,7 @@ export function Navbar({ items }: { items: NavItem[] }) {
 
       <AnimatePresence>
         {open && (
-          <motion.div id="mobile-menu" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }} className="fixed inset-x-0 top-20 h-[calc(100svh-5rem)] overflow-y-auto bg-ivory px-6 py-6 text-navy xl:hidden">
+          <motion.div id="mobile-menu" initial={reduceMotion ? false : { opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: reduceMotion ? 0 : 0.3 }} className="fixed inset-x-0 top-20 h-[calc(100svh-5rem)] overflow-y-auto bg-ivory px-6 py-6 text-navy xl:hidden">
             <ul>
               {items.map((item) => {
                 const hasMenu = !!item.menu?.length;
@@ -117,7 +124,7 @@ export function Navbar({ items }: { items: NavItem[] }) {
                     </div>
                     <AnimatePresence initial={false}>
                       {hasMenu && expanded && (
-                        <motion.ul initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden pb-3 pl-3">
+                        <motion.ul initial={reduceMotion ? false : { height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.25 }} className="overflow-hidden pb-3 pl-3">
                           {item.menu!.map((menuItem) => (
                             <li key={menuItem.href}><Link href={menuItem.href} className="block py-2 text-sm text-navy/75">{menuItem.label}</Link></li>
                           ))}

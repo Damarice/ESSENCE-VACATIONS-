@@ -16,7 +16,7 @@ export function Testimonials({ items = testimonials }: { items?: Testimonial[] }
             return (
               <Reveal key={i} delay={i * 0.08}>
                 <figure className={`flex h-full flex-col p-8 md:p-9 ${filled ? "border border-sand/70 bg-cream/60" : "border border-dashed border-sand"}`}>
-                  <Quote className={`h-7 w-7 ${filled ? "text-terracotta" : "text-sand"}`} aria-hidden />
+                  <Quote className={`h-7 w-7 ${filled ? "text-safari" : "text-sand"}`} aria-hidden />
                   <blockquote className={`mt-5 flex-1 text-xl leading-relaxed ${filled ? "text-charcoal/90" : "italic text-charcoal/45"}`}>
                     {filled ? t.quote : ""}
                   </blockquote>

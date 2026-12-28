@@ -1,28 +1,21 @@
 "use client";
-import { useEffect, useState, type FormEvent } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRef, useState, type FormEvent } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import { MessageCircle, Send } from "lucide-react";
 import { submitInquiry, type InquiryPayload } from "@/lib/inquiry";
 import { whatsappLink, site } from "@/data/site";
 
-const styles = ["Safari", "Beach", "Honeymoon", "Family", "Adventure", "Culture", "Private Tour", "Group Tour"];
-const field = "w-full rounded-none border border-charcoal/40 bg-white px-4 py-3 text-lg text-charcoal placeholder:text-charcoal/40 transition-colors hover:border-charcoal/70 focus:border-terracotta focus:outline-none focus:ring-1 focus:ring-terracotta";
-const label = "mb-1.5 block text-xs uppercase tracking-[0.2em] text-forest";
+const styles = ["Safari", "Beach", "Honeymoon", "Baecation", "Family", "Adventure", "Culture", "Private Tour", "Group Tour"];
+const field = "w-full rounded-none border border-charcoal/40 bg-white px-4 py-3 text-lg text-charcoal placeholder:text-charcoal/40 transition-colors hover:border-charcoal/70 focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy";
+const label = "mb-1.5 block text-xs uppercase tracking-[0.2em] text-safari";
 
-type Status = "idle" | "sending" | "sent" | "error" | "notConfigured";
-
-// The next 18 months, e.g. "November 2026". Built after the page loads so it always matches today's date.
-function upcomingMonths(count = 18) {
-  const now = new Date();
-  return Array.from({ length: count }, (_, i) => {
-    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
-    return d.toLocaleString("en-GB", { month: "long", year: "numeric" });
-  });
-}
+type Status = "idle" | "sending" | "sent" | "error";
 
 export function InquiryForm({ itinerary, destinations }: { itinerary?: string; destinations?: string }) {
   const [status, setStatus] = useState<Status>("idle");
-  const [, setMonths] = useState<string[]>([]);
+  const [errorMessage, setErrorMessage] = useState("");
+  const submittingRef = useRef(false);
+  const pathname = usePathname();
   const searchParams = useSearchParams();
   const destinationDefault = searchParams.get("destination") ?? destinations ?? "";
   const dateDefault = searchParams.get("date") ?? "";
@@ -32,32 +25,67 @@ export function InquiryForm({ itinerary, destinations }: { itinerary?: string; d
   const whatsappMessage = itinerary
     ? `Hello, I'm interested in the ${itinerary}. Please help me plan this safari.`
     : undefined;
-  useEffect(() => { setMonths(upcomingMonths()); }, []);
-
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const f = new FormData(form);
     const g = (k: string) => String(f.get(k) ?? "").trim();
 
-    // Honeypot: real visitors never see or fill this field; bots often do.
-    if (g("website")) { setStatus("sent"); form.reset(); return; }
+    if (submittingRef.current) return;
+    if (g("website")) {
+      setStatus("error");
+      setErrorMessage("Unable to submit this enquiry. Please review the form and try again.");
+      return;
+    }
+
+    const enquiryType = itinerary
+      ? "itinerary"
+      : pathname === "/contact"
+        ? "contact"
+        : pathname?.startsWith("/destinations/")
+          ? "destination"
+          : pathname?.startsWith("/experiences/")
+            ? "experience"
+            : "travel-planning";
+    const context =
+      itinerary ??
+      (pathname?.startsWith("/destinations/") || pathname?.startsWith("/experiences/")
+        ? pathname.split("/").pop()?.replace(/-/g, " ") ?? ""
+        : "");
 
     const payload: InquiryPayload = {
       firstName: g("firstName"), lastName: g("lastName"), email: g("email"), phone: g("phone"),
-      travelers: `${Number(g("adults") || 0) + Number(g("children") || 0)} (${g("adults") || "0"} adults, ${g("children") || "0"} children)`,
+      adults: Number(g("adults")),
+      children: Number(g("children")),
       month: g("month"), duration: g("duration"), styles: f.getAll("styles").map(String), destinations: g("destinations"),
       budget: g("budget"),
-      message: [itinerary ? `Itinerary: ${itinerary}` : "", g("message")].filter(Boolean).join("\n\n"),
+      message: g("message"),
+      enquiryType,
+      context,
+      website: g("website"),
     };
     setStatus("sending");
-    const res = await submitInquiry(payload);
-    if (res === "sent") { setStatus("sent"); form.reset(); }
-    else setStatus(res === "not-configured" ? "notConfigured" : "error");
+    setErrorMessage("");
+    submittingRef.current = true;
+    try {
+      const result = await submitInquiry(payload);
+      if (result.success) {
+        setStatus("sent");
+        form.reset();
+      } else {
+        setStatus("error");
+        setErrorMessage(result.message);
+      }
+    } catch {
+      setStatus("error");
+      setErrorMessage("Unable to send your enquiry right now. Please try again or contact us directly.");
+    } finally {
+      submittingRef.current = false;
+    }
   }
 
   const fallback = (
-    <>Please email <a className="underline" href={`mailto:${site.email}`}>{site.email}</a> or <a className="underline" href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>.</>
+    <>Please email <a className="break-all underline" href={`mailto:${site.email}`}>{site.email}</a> or <a className="underline" href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>.</>
   );
 
   return (
@@ -82,7 +110,7 @@ export function InquiryForm({ itinerary, destinations }: { itinerary?: string; d
           {styles.map((s) => (
             <label key={s} className="cursor-pointer">
               <input type="checkbox" name="styles" value={s} defaultChecked={holidayDefault === s} className="peer sr-only" />
-              <span className="block border border-charcoal/40 bg-white px-4 py-2 transition-colors hover:border-charcoal/70 peer-checked:border-forest peer-checked:bg-forest peer-checked:text-cream peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-terracotta">{s}</span>
+              <span className="block border border-charcoal/40 bg-white px-4 py-2 transition-colors hover:border-charcoal/70 peer-checked:border-safari peer-checked:bg-safari peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-navy">{s}</span>
             </label>
           ))}
         </div>
@@ -97,18 +125,17 @@ export function InquiryForm({ itinerary, destinations }: { itinerary?: string; d
       </div>
 
       <div className="flex flex-col gap-4 sm:flex-row">
-        <button type="submit" disabled={status === "sending"} className="inline-flex items-center justify-center gap-2 bg-terracotta px-7 py-4 text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#8f4e30] disabled:cursor-not-allowed disabled:opacity-60">
+        <button type="submit" disabled={status === "sending"} className="inline-flex items-center justify-center gap-2 bg-gold px-7 py-4 text-sm font-semibold uppercase tracking-[0.2em] text-navy transition-colors hover:bg-navy hover:text-white disabled:cursor-not-allowed disabled:opacity-60">
           <Send className="h-4 w-4" aria-hidden />{status === "sending" ? "Sending…" : "Start Planning"}
         </button>
-        <a href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 border border-forest px-7 py-4 text-sm uppercase tracking-[0.2em] text-forest transition-colors hover:bg-forest hover:text-cream">
+        <a href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 border border-navy px-7 py-4 text-sm uppercase tracking-[0.2em] text-navy transition-colors hover:bg-navy hover:text-white">
           <MessageCircle className="h-4 w-4" aria-hidden />WhatsApp Us
         </a>
       </div>
 
       <div role="status" aria-live="polite">
         {status === "sent" && <p className="border-l-2 border-forest bg-white p-4 text-lg">Thank you, your inquiry has been sent. We&apos;ll be in touch soon.</p>}
-        {status === "error" && <p className="border-l-2 border-terracotta bg-white p-4 text-lg text-charcoal/80">Sorry, something went wrong and your message was not sent. {fallback}</p>}
-        {status === "notConfigured" && <p className="border-l-2 border-terracotta bg-white p-4 text-lg text-charcoal/80">The form isn&apos;t set up to send email yet. {fallback}</p>}
+        {status === "error" && <p className="border-l-2 border-terracotta bg-white p-4 text-lg text-charcoal/80">{errorMessage} {fallback}</p>}
       </div>
     </form>
   );

@@ -2,8 +2,8 @@ export interface Faq { q: string; a: string }
 export const faqs: Faq[] = [
   { q: "How do I plan a trip?", a: "Send us an inquiry with your dates, interests and group size. We'll respond with ideas and shape a journey together with you." },
   { q: "Can I customize my itinerary?", a: "Yes. The itineraries on this site are starting points and every journey can be adjusted to your pace and interests." },
-  { q: "Do you offer private tours?", a: "Yes. Private journeys with your own guide and vehicle are available, as well as small group options." },
-  { q: "Can you arrange accommodation?", a: "Yes. We can recommend and arrange stays to suit your style and budget, from tented camps to beach houses." },
+  { q: "Do you offer private tours?", a: "We can discuss private trips and group-joining options for selected dates and destinations; availability is confirmed before booking." },
+  { q: "Can you arrange accommodation?", a: "We can help plan accommodation options to suit your style and budget. Specific stays and availability are confirmed in your proposal." },
   { q: "Can I combine safari and beach?", a: "Absolutely. Combining the Maasai Mara or Amboseli with Diani or the north coast is one of Kenya's most popular journeys." },
   { q: "How many days should I spend in Kenya?", a: "We suggest at least five to seven days for a safari and beach combination. Ten days or more allows a slower pace and more regions." },
   { q: "How far in advance should I book?", a: "For peak months such as July to October and December to January, we recommend planning several months ahead. Shorter notice may still be possible." },

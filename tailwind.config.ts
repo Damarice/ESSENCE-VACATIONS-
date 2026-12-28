@@ -4,15 +4,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        navy: "#102B46",
-        gold: "#C9A44C",
-        ivory: "#F5F1E8",
-        safari: "#354D40",
-        charcoal: "#252525",
-        forest: "#354D40",
-        cream: "#F5F1E8",
-        sand: "#D8C7A3",
-        terracotta: "#C9A44C",
+        navy: "rgb(var(--brand-navy) / <alpha-value>)",
+        gold: "rgb(var(--brand-gold) / <alpha-value>)",
+        ivory: "rgb(var(--brand-ivory) / <alpha-value>)",
+        safari: "rgb(var(--brand-safari) / <alpha-value>)",
+        charcoal: "rgb(var(--brand-charcoal) / <alpha-value>)",
+        white: "rgb(var(--brand-white) / <alpha-value>)",
+        forest: "rgb(var(--brand-safari) / <alpha-value>)",
+        cream: "rgb(var(--brand-ivory) / <alpha-value>)",
+        sand: "rgb(var(--brand-ivory) / <alpha-value>)",
+        terracotta: "rgb(var(--brand-gold) / <alpha-value>)",
       },
       fontFamily: {
         heading: ['var(--font-heading)', "Georgia", "serif"],

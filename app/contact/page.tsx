@@ -8,11 +8,11 @@ import { images } from "@/data/images";
 import { site, whatsappLink } from "@/data/site";
 import { buildMeta } from "@/lib/seo";
 import { Suspense } from "react";
-export const metadata = buildMeta({ title: "Contact", description: "Contact us to start planning your Kenya tour, safari or beach holiday.", path: "/contact", image: images.landscape });
+export const metadata = buildMeta({ title: "Contact", description: "Contact The Essence Vacations to start planning a safari, beach holiday or bespoke East African journey.", path: "/contact", image: images.landscape });
 export default function Page() {
   const items = [
     { icon: Mail, label: "Email", text: site.email, href: `mailto:${site.email}` },
-    { icon: Phone, label: "Phone", text: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
+    ...site.phones.map((phone, index) => ({ icon: Phone, label: index === 0 ? "Phone" : "Alternate phone", text: phone, href: `tel:+254${phone.replace(/\D/g, "").replace(/^0/, "")}` })),
     { icon: MessageCircle, label: "WhatsApp", text: "Chat with us", href: whatsappLink() },
     { icon: MapPin, label: "Location", text: site.location },
   ];
@@ -22,9 +22,9 @@ export default function Page() {
       <section className="mx-auto grid max-w-7xl gap-14 px-5 py-20 md:px-8 lg:grid-cols-5">
         <ul className="space-y-8 lg:col-span-2">
           {items.map((it) => (
-            <li key={it.label} className="flex gap-4"><it.icon className="mt-1 h-5 w-5 text-terracotta" aria-hidden />
-              <div><p className="text-xs uppercase tracking-[0.25em] text-terracotta">{it.label}</p>
-                {it.href ? <a href={it.href} className="text-xl hover:underline" {...(it.label === "WhatsApp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{it.text}</a> : <p className="text-xl">{it.text}</p>}</div></li>
+            <li key={it.label} className="flex min-w-0 gap-4"><it.icon className="mt-1 h-5 w-5 shrink-0 text-safari" aria-hidden />
+              <div className="min-w-0 flex-1"><p className="text-xs uppercase tracking-[0.25em] text-safari">{it.label}</p>
+                {it.href ? <a href={it.href} className={`break-words hover:underline ${it.label === "Email" ? "break-all text-base" : "text-lg"}`} {...(it.label === "WhatsApp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{it.text}</a> : <p className="text-lg">{it.text}</p>}</div></li>
           ))}
         </ul>
         <div className="lg:col-span-3"><Suspense fallback={null}><InquiryForm /></Suspense></div>

@@ -13,7 +13,7 @@ interface PlanSectionProps {
 
 export function PlanSection({
   id = "plan",
-  title = "Tell Us About Your Kenya Journey",
+  title = "Tell Us About Your Journey",
   sub = "Share a few details and we'll help shape an itinerary around you.",
   eyebrow = "Plan Your Trip",
   itinerary,

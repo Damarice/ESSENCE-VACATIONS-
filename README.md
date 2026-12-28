@@ -1,79 +1,64 @@
-# Safari Kenya
+# The Essence Vacations
 
-A tours and safari website for a Kenya travel company, designed around big photography, a lot of white space, and one clear goal: making it easy for someone to start planning a trip.
-
- I wanted something to feel calm and personal, closer to a travel magazine than a booking engine.
+A premium travel website for tailored safaris, beach holidays, romantic escapes, group trips and selected East African journeys.
 
 ## What you'll find on the site
 
-- A full-screen homepage slideshow, an intro with video, and sections for destinations, experiences, sample journeys, the journal and FAQs
-- 16 destination pages, from Nairobi and the Maasai Mara to Lamu and Diani, each with things to do, the best time to go and suggested trip length
-- Experience pages for safari, beach, mountain, culture, honeymoons, family and adventure
-- Itineraries with a day-by-day plan
-- A journal with travel guides
-- About, Contact and Plan Your Trip pages
-- An inquiry form that lands straight in my inbox
-- A travel assistant that answers common questions about destinations, seasons and trip planning
-- A floating WhatsApp button for quick questions
-- A privacy policy that opens as a popup from the footer
-- A navbar with dropdown menus that builds itself from the content, so a new destination appears in the menu automatically
+- A homepage slideshow, authentic travel-moments gallery and company/team introduction
+- Destination pages for Kenya, Tanzania and Rwanda, organised by travel category
+- Experience pages for safari, beach, mountain, culture, family, baecations, corporate retreats and concierge services
+- Sample itineraries with day-by-day plans, including the 7 Days / 6 Nights Classic Kenya Luxury Safari
+- A travel journal, About, Contact and Plan Your Trip pages
+- Contact, travel-planning, destination, experience and itinerary enquiry forms backed by one server-side SMTP endpoint
+- A travel assistant, WhatsApp contact button and privacy policy
+- Responsive Next.js Image delivery, reduced-motion support and keyboard-accessible navigation
 
 ## Built with
 
-- [Next.js 15](https://nextjs.org/) (App Router) and TypeScript
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Framer Motion](https://www.framer.com/motion/) for the slideshow and a few gentle animations
-- [Lucide](https://lucide.dev/) for icons
-- [EmailJS](https://www.emailjs.com/) for the contact form, so there is no server to look after
+- Next.js 15 App Router and TypeScript
+- Tailwind CSS
+- Cormorant Garamond and Manrope via `next/font`
+- Framer Motion and Lucide icons
+- Nodemailer for private server-side SMTP delivery
 
-## A few things I cared about
-
-- **Nothing breaks if a photo is missing.** Every image goes through one component that shows a neat "Image coming soon" box instead of a broken picture.
-- **The form is honest.** If email isn't configured, it says so and points people to email or WhatsApp. It never pretends a message was sent. A hidden field also catches most spam bots.
-- **Content lives in one place.** Destinations, journeys, FAQs and contact details are plain data files, so changing the site rarely means touching the design code.
-- **Accessible by default.** Keyboard navigation, a skip link, labelled form fields, and reduced-motion support.
-- **Search-friendly.** Page titles and descriptions, a sitemap and share previews are set up for every page.
-
-## Running it on your computer
+## Run locally
 
 You need Node.js 18.18 or newer.
 
 ```bash
-git clone https://github.com/davemOps/safari-kenya.git
-cd safari-kenya/
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) and you're in.
+Open [http://localhost:3000](http://localhost:3000).
 
+## Environment configuration
 
+Set these variables in a local `.env.local` file or in the deployment environment. `.env.local` is ignored by Git; never commit SMTP credentials or expose them through `NEXT_PUBLIC_*` variables.
 
-## Setting up the contact form
-
-put you EmailJs credentials on .env file.
+```text
+NEXT_PUBLIC_SITE_URL=https://your-confirmed-company-domain
+SMTP_HOST=mail.essencevacations.com
+SMTP_PORT=465
+SMTP_SECURE=true
+SMTP_USER=info@essencevacations.com
+SMTP_PASSWORD=
+CONTACT_EMAIL=info@essencevacations.com
 ```
-NEXT_PUBLIC_EMAILJS_SERVICE_ID=
-NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=
-NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=
-```
 
- copy these credentials from your EmailJS dashboard. 
+Use the company's confirmed public URL for `NEXT_PUBLIC_SITE_URL`. Canonical URLs, absolute social-preview images and sitemap entries are omitted until it is configured. All website enquiry forms submit to `/api/inquiries`; the server sends mail to `CONTACT_EMAIL` using the SMTP settings above. Set `SMTP_PASSWORD` locally or in the deployment secret manager. The forms report a configuration or delivery error until SMTP is configured and the mail server accepts a message.
 
+## Project structure
 
-
-## How the project is organised
-
-```
+```text
 app/          pages and routes
-components/   navbar, footer, hero, cards, forms, chat assistant
-data/         all the site's content
-lib/          small helpers for SEO, navigation and the form
-public/       images and video
+components/   shared navigation, cards, forms and widgets
+data/         destinations, experiences, itineraries and site configuration
+lib/          SEO, navigation and inquiry helpers
+public/       image and video assets
 ```
 
-
-# Licence
+## Rights
 
 All rights reserved. The code, text and design are mine, and the photos belong to their owners. Please don't copy the site as it is. If you're learning and something here helps you, feel free to read through it.
 

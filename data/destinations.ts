@@ -1,9 +1,10 @@
 import { images } from "./images";
 
-export type Theme = "city" | "safari" | "mountain" | "beach" | "culture";
+export type Theme = "city" | "safari" | "mountain" | "beach" | "culture" | "lake";
 export interface Destination {
   slug: string;
   name: string;
+  country?: string;
   region: string;
   shortDescription: string;
   description: string;
@@ -15,7 +16,16 @@ export interface Destination {
   bestTime: string;
   whyVisit: string;
   theme: Theme;
+  imageAlt?: string;
 }
+
+export const destinationCategories = [
+  { title: "Safari Adventures", slugs: ["maasai-mara", "amboseli", "samburu", "tsavo", "serengeti", "ngorongoro-crater", "ol-pejeta"] },
+  { title: "Beach Escapes", slugs: ["diani", "watamu", "malindi", "zanzibar", "mombasa", "lamu", "kilifi"] },
+  { title: "Lakefront & Scenic Getaways", slugs: ["naivasha", "nakuru", "lake-kivu"] },
+  { title: "Mountain & Adventure Trails", slugs: ["mount-kenya", "mount-kilimanjaro", "nanyuki", "nyeri", "volcanoes-national-park", "nyungwe-forest"] },
+  { title: "Cultural & Heritage Journeys", slugs: ["nairobi", "kajiado", "arusha", "kigali"] },
+];
 
 export const destinations: Destination[] = [
   {
@@ -64,7 +74,7 @@ export const destinations: Destination[] = [
     suggestedDuration: "1 night", nearbyDestinations: ["naivasha", "nyeri", "maasai-mara"], bestTime: "Year-round; birdlife varies with lake levels.",
   },
   {
-    slug: "maasai-mara", name: "Maasai Mara", region: "Narok County", image: images.destinations.maasaiMara, theme: "safari",
+    slug: "maasai-mara", name: "Maasai Mara", region: "Narok County", image: images.destinations.maasaiMara, theme: "safari", imageAlt: "Lion walking through open grassland with a safari vehicle nearby",
     shortDescription: "Kenya's most celebrated savannah and home of the Great Migration.",
     description: "The Maasai Mara is Kenya's most celebrated wildlife reserve, an expanse of rolling grassland shared with Maasai communities. Lion, leopard, cheetah and vast herds of wildebeest and zebra make it a cornerstone of any Kenya safari.",
     whyVisit: "Dense wildlife year-round, dramatic river crossings during the migration season, and a chance to learn about Maasai culture from local guides.",
@@ -73,7 +83,7 @@ export const destinations: Destination[] = [
     suggestedDuration: "3–4 nights", nearbyDestinations: ["nairobi", "naivasha", "nakuru"], bestTime: "July–October for the migration; January–March also rewarding.",
   },
   {
-    slug: "amboseli", name: "Amboseli", region: "Kajiado County", image: images.destinations.amboseli, theme: "safari",
+    slug: "amboseli", name: "Amboseli", region: "Kajiado County", image: images.destinations.amboseli, theme: "safari", imageAlt: "Elephants and calves crossing a green savannah",
     shortDescription: "Elephants beneath the snows of Kilimanjaro.",
     description: "Amboseli is famous for its large elephant herds and unobstructed views of Mount Kilimanjaro across the border in Tanzania. Swamps, open plains and acacia woodland shelter buffalo, hippo, giraffe and abundant birds.",
     whyVisit: "It delivers one of Africa's most photographed scenes: elephants walking in front of Africa's highest mountain, often best at sunrise.",
@@ -163,7 +173,7 @@ export const destinations: Destination[] = [
     suggestedDuration: "2–3 nights", nearbyDestinations: ["watamu", "kilifi", "lamu"], bestTime: "December–March and July–October.",
   },
   {
-    slug: "zanzibar", name: "Zanzibar", region: "Zanzibar Archipelago, Tanzania", image: images.beach, theme: "beach",
+    slug: "zanzibar", name: "Zanzibar", country: "Tanzania", region: "Zanzibar Archipelago", image: images.beach, theme: "beach",
     shortDescription: "Indian Ocean beaches, Swahili heritage and spice-island culture.",
     description: "Zanzibar pairs warm Indian Ocean beaches with atmospheric Stone Town streets and a rich Swahili history.",
     whyVisit: "It offers an accessible coastal complement to East African safari journeys.",
@@ -172,7 +182,7 @@ export const destinations: Destination[] = [
     suggestedDuration: "3–5 nights", nearbyDestinations: ["diani", "maasai-mara"], bestTime: "June–October and December–February.",
   },
   {
-    slug: "serengeti", name: "Serengeti", region: "Northern Tanzania", image: images.safari, theme: "safari",
+    slug: "serengeti", name: "Serengeti", country: "Tanzania", region: "Northern Tanzania", image: images.safari, theme: "safari",
     shortDescription: "Vast savannah, exceptional wildlife and the Great Migration.",
     description: "The Serengeti is a celebrated East African wildlife landscape with immense plains and year-round game.",
     whyVisit: "It can be combined with Kenya's northern parks for a broader East Africa safari.",
@@ -181,7 +191,7 @@ export const destinations: Destination[] = [
     suggestedDuration: "3–4 nights", nearbyDestinations: ["maasai-mara", "ngorongoro-crater"], bestTime: "June–October and January–March.",
   },
   {
-    slug: "ngorongoro-crater", name: "Ngorongoro Crater", region: "Northern Tanzania", image: images.landscape, theme: "safari",
+    slug: "ngorongoro-crater", name: "Ngorongoro Crater", country: "Tanzania", region: "Northern Tanzania", image: images.landscape, theme: "safari",
     shortDescription: "A dramatic highland caldera with concentrated wildlife.",
     description: "Ngorongoro's vast caldera creates one of East Africa's most distinctive safari landscapes.",
     whyVisit: "It is a memorable short safari stop that can form part of a Tanzania or East Africa journey.",
@@ -189,10 +199,90 @@ export const destinations: Destination[] = [
     thingsToDo: ["Crater floor game drive", "Visit conservation viewpoints", "Explore nearby highlands", "Meet local community hosts where arranged"],
     suggestedDuration: "1–2 nights", nearbyDestinations: ["serengeti"], bestTime: "Year-round; drier months are generally June–October.",
   },
+  {
+    slug: "ol-pejeta", name: "Ol Pejeta Conservancy", region: "Laikipia County", image: "/images/authentic/safari-elephants.webp", theme: "safari",
+    shortDescription: "A highland conservancy known for wildlife and conservation experiences.",
+    description: "Ol Pejeta Conservancy lies between the foothills of Mount Kenya and the Aberdares. Its open plains and riverine habitats support diverse wildlife, with conservation experiences available by arrangement.",
+    whyVisit: "It pairs rewarding wildlife viewing with a strong focus on conservation in a scenic Laikipia setting.",
+    experiences: ["Safari", "Wildlife", "Family", "Culture"],
+    thingsToDo: ["Take a guided game drive", "Look for rhino, elephant and plains wildlife", "Learn about conservation at visitor facilities", "Explore the conservancy's highland scenery"],
+    suggestedDuration: "1–2 nights", nearbyDestinations: ["nanyuki", "mount-kenya", "nyeri"], bestTime: "January–March and June–October.",
+    imageAlt: "Elephants and calves crossing open savannah",
+  },
+  {
+    slug: "lake-kivu", name: "Lake Kivu", country: "Rwanda", region: "Western Rwanda", image: "/images/authentic/lake-boat-excursion.webp", theme: "lake",
+    shortDescription: "A tranquil lake shore framed by Rwanda's green hills.",
+    description: "Lake Kivu is a large freshwater lake on Rwanda's western border, with quiet beach towns, green hills and opportunities for boat trips and lakeside stays.",
+    whyVisit: "It offers a slower scenic counterpoint to Rwanda's highland forests and city experiences.",
+    experiences: ["Lake", "Scenic", "Culture"],
+    thingsToDo: ["Take a boat trip on the lake", "Walk along the shore", "Explore lakeside towns", "Enjoy views across the water and surrounding hills"],
+    suggestedDuration: "2–3 nights", nearbyDestinations: ["kigali", "nyungwe-forest"], bestTime: "Year-round; June–September and December–February are generally drier.",
+    imageAlt: "Travellers enjoying a boat excursion on a lake",
+  },
+  {
+    slug: "mount-kilimanjaro", name: "Mount Kilimanjaro", country: "Tanzania", region: "Northern Tanzania", image: images.destinations.amboseli, theme: "mountain",
+    shortDescription: "Africa's highest mountain and a landmark of East Africa.",
+    description: "Mount Kilimanjaro rises above northern Tanzania in a series of distinct ecological zones. Treks are led by licensed mountain crews and require careful planning and acclimatisation.",
+    whyVisit: "Its scale, changing landscapes and established trekking routes make it one of the region's most distinctive mountain journeys.",
+    experiences: ["Mountain", "Adventure", "Wildlife"],
+    thingsToDo: ["Explore the mountain's lower forest trails", "Plan a guided summit trek", "Visit nearby Moshi and Arusha", "See the mountain from the surrounding plains"],
+    suggestedDuration: "7–9 days for a summit trek", nearbyDestinations: ["arusha", "amboseli", "serengeti"], bestTime: "January–March and June–October are generally drier.",
+    imageAlt: "Elephants on the savannah beneath a distant mountain",
+  },
+  {
+    slug: "kajiado", name: "Kajiado", region: "Southern Kenya", image: "/images/authentic/safari-elephants.webp", theme: "culture",
+    shortDescription: "Open southern landscapes, Maasai heritage and access to Amboseli.",
+    description: "Kajiado County stretches across southern Kenya, encompassing Amboseli's wildlife landscapes and communities with deep Maasai heritage.",
+    whyVisit: "It brings together wildlife, wide-open scenery and opportunities to learn about local culture through respectful, locally guided visits.",
+    experiences: ["Culture", "Safari", "Wildlife"],
+    thingsToDo: ["Explore Amboseli National Park", "Enjoy views toward Mount Kilimanjaro", "Arrange a locally guided cultural visit", "Travel through the open southern plains"],
+    suggestedDuration: "2–3 nights", nearbyDestinations: ["amboseli", "nairobi", "mount-kilimanjaro"], bestTime: "June–October and January–February.",
+    imageAlt: "Elephants crossing open savannah",
+  },
+  {
+    slug: "arusha", name: "Arusha", country: "Tanzania", region: "Northern Tanzania", image: images.landscape, theme: "city",
+    shortDescription: "A lively gateway to northern Tanzania's parks and highlands.",
+    description: "Arusha is a regional city at the foot of Mount Meru and a common starting point for journeys to northern Tanzania's national parks.",
+    whyVisit: "It offers a convenient base for planning safari and mountain journeys, with a busy market and views toward surrounding highlands.",
+    experiences: ["Culture", "Safari", "Mountain"],
+    thingsToDo: ["Explore the city market and museums", "Visit Arusha National Park", "Take in views of Mount Meru", "Use the city as a starting point for northern Tanzania"],
+    suggestedDuration: "1–2 nights", nearbyDestinations: ["mount-kilimanjaro", "serengeti", "ngorongoro-crater"], bestTime: "June–October and January–February are generally drier.",
+    imageAlt: "East African landscape beneath a wide sky",
+  },
+  {
+    slug: "kigali", name: "Kigali", country: "Rwanda", region: "Central Rwanda", image: images.culture, theme: "city",
+    shortDescription: "A green, welcoming city with thoughtful cultural experiences.",
+    description: "Kigali is Rwanda's capital, set across green hills and known for its markets, cafés and museums. Visitors can also explore the Kigali Genocide Memorial with care and respect.",
+    whyVisit: "It is a convenient introduction to Rwanda and a place to understand the country's history and contemporary culture.",
+    experiences: ["Culture", "City", "Family"],
+    thingsToDo: ["Visit the Kigali Genocide Memorial", "Explore local markets and cafés", "See the Inema Arts Center", "Walk the city's hillside neighbourhoods"],
+    suggestedDuration: "1–2 nights", nearbyDestinations: ["lake-kivu", "volcanoes-national-park", "nyungwe-forest"], bestTime: "June–September and December–February are generally drier.",
+    imageAlt: "Cultural travel experience in East Africa",
+  },
+  {
+    slug: "volcanoes-national-park", name: "Volcanoes National Park", country: "Rwanda", region: "Northwestern Rwanda", image: images.adventure, theme: "mountain",
+    shortDescription: "A forested volcanic landscape and home of mountain gorillas.",
+    description: "Volcanoes National Park protects a chain of volcanic mountains and high-altitude forest in northwestern Rwanda. Gorilla trekking is strictly permit-controlled and must be booked through authorised channels.",
+    whyVisit: "The park's misty forests, volcanic scenery and carefully managed wildlife encounters make it a distinctive Rwanda journey.",
+    experiences: ["Wildlife", "Mountain", "Adventure"],
+    thingsToDo: ["Arrange gorilla trekking permits in advance", "Take a guided forest walk", "Explore the volcanic foothills", "Learn about local conservation history"],
+    suggestedDuration: "2–3 nights", nearbyDestinations: ["kigali", "lake-kivu", "mount-kilimanjaro"], bestTime: "June–September and December–February are generally drier.",
+    imageAlt: "Mountain landscape along an East African trail",
+  },
+  {
+    slug: "nyungwe-forest", name: "Nyungwe Forest", country: "Rwanda", region: "Southern Rwanda", image: images.about.localExperience, theme: "mountain",
+    shortDescription: "An ancient montane rainforest rich in birdlife and primates.",
+    description: "Nyungwe National Park protects a large area of montane rainforest in southwestern Rwanda. Its marked trails and canopy walkway offer ways to experience the forest with local guides.",
+    whyVisit: "The forest provides a quieter, nature-focused complement to Rwanda's volcanoes and lakes.",
+    experiences: ["Wildlife", "Adventure", "Scenic"],
+    thingsToDo: ["Walk the canopy walkway", "Join a guided forest trail", "Look for primates and forest birds", "Visit nearby tea-growing landscapes"],
+    suggestedDuration: "2–3 nights", nearbyDestinations: ["lake-kivu", "kigali"], bestTime: "June–September and December–February are generally drier.",
+    imageAlt: "A guided nature experience in a forest setting",
+  },
 ];
 
 export const getDestination = (slug: string) => destinations.find((d) => d.slug === slug);
 export const themeImage: Record<Theme, string> = {
-  city: images.culture, safari: images.safari, mountain: images.adventure, beach: images.beach, culture: images.culture,
+  city: images.culture, safari: images.safari, mountain: images.adventure, beach: images.beach, culture: images.culture, lake: "/images/authentic/lake-boat-excursion.webp",
 };
 export const featuredDestinationSlugs = ["maasai-mara", "mount-kenya", "diani", "lamu"];

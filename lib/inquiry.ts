@@ -1,38 +1,52 @@
-import emailjs from "@emailjs/browser";
+export type InquiryType = "contact" | "travel-planning" | "itinerary" | "destination" | "experience";
 
 export interface InquiryPayload {
-  firstName: string; lastName: string; email: string; phone: string; travelers: string; month: string;
-  duration: string; styles: string[]; destinations: string; budget: string; message: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  adults: number;
+  children: number;
+  month: string;
+  duration: string;
+  styles: string[];
+  destinations: string;
+  budget: string;
+  message: string;
+  enquiryType: InquiryType;
+  context: string;
+  website: string;
 }
-export type InquiryResult = "sent" | "not-configured" | "error";
 
+export type InquiryResult =
+  | { success: true }
+  | { success: false; message: string };
 
-export async function submitInquiry(p: InquiryPayload): Promise<InquiryResult> {
-  const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
-  const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
-  const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
-  if (!serviceId || !templateId || !publicKey) return "not-configured";
-
-  const templateParams = {
-    first_name: p.firstName,
-    last_name: p.lastName,
-    full_name: `${p.firstName} ${p.lastName}`.trim(),
-    reply_to: p.email,
-    phone: p.phone || "Not provided",
-    travelers: p.travelers || "Not provided",
-    travel_month: p.month || "Not provided",
-    duration: p.duration || "Not provided",
-    travel_style: p.styles.length ? p.styles.join(", ") : "Not provided",
-    destinations: p.destinations || "Not provided",
-    budget: p.budget || "Not provided",
-    message: p.message || "No message",
-  };
-
+export async function submitInquiry(payload: InquiryPayload): Promise<InquiryResult> {
   try {
-    await emailjs.send(serviceId, templateId, templateParams, { publicKey });
-    return "sent";
-  } catch (err) {
-    console.error("EmailJS error:", err);
-    return "error";
+    const response = await fetch("/api/inquiries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const result: unknown = await response.json().catch(() => null);
+
+    if (!response.ok) {
+      const message =
+        typeof result === "object" &&
+        result !== null &&
+        "error" in result &&
+        typeof result.error === "string"
+          ? result.error
+          : "Unable to send your enquiry right now. Please try again or contact us directly.";
+      return { success: false, message };
+    }
+
+    return { success: true };
+  } catch {
+    return {
+      success: false,
+      message: "Unable to connect to the enquiry service. Please try again or contact us directly.",
+    };
   }
 }

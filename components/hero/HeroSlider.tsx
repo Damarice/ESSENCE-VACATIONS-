@@ -65,7 +65,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       </button>
       <div className="absolute bottom-12 left-1/2 z-20 flex -translate-x-1/2 gap-2" role="group" aria-label="Choose slide">
         {slides.map((item, slideIndex) => (
-          <button key={item.image} type="button" onClick={() => setIndex(slideIndex)} aria-label={`Go to slide ${slideIndex + 1}: ${item.title}`} aria-current={slideIndex === index} className="h-8 w-8 p-2">
+          <button key={item.image} type="button" onClick={() => setIndex(slideIndex)} aria-label={`Go to slide ${slideIndex + 1}: ${item.title}`} aria-current={slideIndex === index} className="h-11 w-11 p-3">
             <span className={`block h-[2px] w-full ${slideIndex === index ? "bg-gold" : "bg-white/55"}`} />
           </button>
         ))}

@@ -5,8 +5,9 @@ import { experiences } from "@/data/experiences";
 import { itineraries } from "@/data/itineraries";
 import { articles } from "@/data/journal";
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (!site.url) return [];
   const paths = ["", "/destinations", "/experiences", "/itineraries", "/journal", "/about", "/contact", "/plan-your-trip",
     ...destinations.map((d) => `/destinations/${d.slug}`), ...experiences.map((e) => `/experiences/${e.slug}`),
     ...itineraries.map((i) => `/itineraries/${i.slug}`), ...articles.map((a) => `/journal/${a.slug}`)];
-  return paths.map((p) => ({ url: `${site.url}${p}`, lastModified: new Date() }));
+  return paths.map((p) => ({ url: new URL(p, site.url).toString(), lastModified: new Date() }));
 }

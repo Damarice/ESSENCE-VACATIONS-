@@ -12,7 +12,7 @@ export function getNav(): NavItem[] {
     { label: "Destinations", href: "/destinations", menu: destinations.map((d) => ({ label: d.name, href: `/destinations/${d.slug}` })) },
     { label: "Experiences", href: "/experiences", menu: experiences.map((e) => ({ label: e.name, href: `/experiences/${e.slug}` })) },
     { label: "Holiday Packages", href: "/itineraries", menu: itineraries.map((i) => ({ label: i.title, href: `/itineraries/${i.slug}` })) },
-    { label: "Baecations", href: "/experiences/honeymoon" },
+    { label: "Baecations", href: "/experiences/baecations" },
     { label: "Contact Us", href: "/contact" },
   ];
 }

@@ -10,11 +10,12 @@ export function SmartImage({ src, alt, label, sizes = "100vw", priority, classNa
   const [failed, setFailed] = useState(false);
   if (failed && quiet) return <div aria-hidden className="absolute inset-0 bg-black" />;
   if (failed) {
+    const accessibleLabel = alt || label || "Image";
     return (
-      <div role="img" aria-label={`${alt} (image coming soon)`} className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-sand/70 to-sand/30 p-4 text-center text-forest/70">
+      <div role="img" aria-label={`${accessibleLabel} unavailable`} className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-sand/70 to-sand/30 p-4 text-center text-forest/70">
         <ImageIcon className="h-5 w-5" aria-hidden />
-        <span className="text-lg tracking-wide">{label ?? alt}</span>
-        <span className="text-xs uppercase tracking-[0.25em]">Image</span>
+        <span className="text-lg tracking-wide">{label ?? "Image unavailable"}</span>
+        <span className="text-xs uppercase tracking-[0.25em]">Unavailable</span>
       </div>
     );
   }

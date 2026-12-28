@@ -81,7 +81,7 @@ export default async function Page({ params }: P) {
   const i = getItinerary((await params).slug);
   if (!i) notFound();
 
-  const hasPackageDetails = !!(i.highlights && i.inclusions && i.exclusions);
+  const hasPackageDetails = !!(i.inclusions?.length || i.exclusions?.length);
   const enquiryDestinations = i.destinations.map((slug) => getDestination(slug)?.name).filter(Boolean).join(", ");
 
   return (
@@ -106,9 +106,9 @@ export default async function Page({ params }: P) {
           <div className="luxury-container">
             <h2 className="font-heading text-3xl text-navy md:text-4xl">Safari at a glance</h2>
             <dl className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {i.nights && <div className="rounded-lg bg-ivory p-5"><dt className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Duration</dt><dd className="mt-2 text-lg font-medium text-navy">{i.days} Days / {i.nights} Nights</dd></div>}
-              {i.route && <div className="rounded-lg bg-ivory p-5"><dt className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Route</dt><dd className="mt-2 text-lg font-medium text-navy">{i.route}</dd></div>}
-              {i.startingPrice && <div className="rounded-lg bg-ivory p-5"><dt className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Starting from</dt><dd className="mt-2 text-lg font-medium text-navy">{i.startingPrice}</dd></div>}
+              {i.nights && <div className="rounded-lg bg-ivory p-5"><dt className="text-xs font-semibold uppercase tracking-[0.18em] text-safari">Duration</dt><dd className="mt-2 text-lg font-medium text-navy">{i.days} Days / {i.nights} Nights</dd></div>}
+              {i.route && <div className="rounded-lg bg-ivory p-5"><dt className="text-xs font-semibold uppercase tracking-[0.18em] text-safari">Route</dt><dd className="mt-2 text-lg font-medium text-navy">{i.route}</dd></div>}
+              {i.startingPrice && <div className="rounded-lg bg-ivory p-5"><dt className="text-xs font-semibold uppercase tracking-[0.18em] text-safari">Starting from</dt><dd className="mt-2 text-lg font-medium text-navy">{i.startingPrice}</dd></div>}
             </dl>
           </div>
         </section>
@@ -117,7 +117,7 @@ export default async function Page({ params }: P) {
       {i.gallery && (
         <section className="bg-ivory py-16 md:py-20">
           <div className="luxury-container">
-            <div className="mb-8"><p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">Safari moments</p><h2 className="mt-3 font-heading text-4xl text-navy md:text-5xl">A journey through Kenya</h2></div>
+            <div className="mb-8"><p className="text-xs font-semibold uppercase tracking-[0.28em] text-safari">Safari moments</p><h2 className="mt-3 font-heading text-4xl text-navy md:text-5xl">A journey through Kenya</h2></div>
             <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
               {i.gallery.map((photo) => (
                 <div key={photo.src} className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-navy">
@@ -132,7 +132,7 @@ export default async function Page({ params }: P) {
       {i.highlights && (
         <section className="bg-white py-16 md:py-20">
           <div className="luxury-container">
-            <div className="max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">The experience</p><h2 className="mt-3 font-heading text-4xl text-navy md:text-5xl">Safari highlights</h2></div>
+            <div className="max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[0.28em] text-safari">The experience</p><h2 className="mt-3 font-heading text-4xl text-navy md:text-5xl">Safari highlights</h2></div>
             <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {i.highlights.map((highlight) => (
                 <article key={highlight.title} className="rounded-xl border border-navy/10 bg-ivory p-6">
@@ -149,11 +149,11 @@ export default async function Page({ params }: P) {
 
       <section className="bg-ivory py-16 md:py-20">
         <div className="luxury-container">
-          <SectionHeading eyebrow="Your journey" title="Day-by-day itinerary" sub="A considered route through Kenya's most memorable safari landscapes." />
+          <SectionHeading eyebrow="Your journey" title="Day-by-day itinerary" sub="A considered route, paced around memorable experiences." />
           <ol className="mt-10 space-y-4">
             {i.plan.map((d, n) => (
               <li key={d.title} className="grid gap-4 rounded-xl border border-navy/10 bg-white p-5 sm:grid-cols-[5.5rem_1fr] sm:gap-8 sm:p-7">
-                <span className="pt-1 text-xs font-semibold uppercase tracking-[0.2em] text-gold">Day {String(n + 1).padStart(2, "0")}</span>
+                <span className="pt-1 text-xs font-semibold uppercase tracking-[0.2em] text-safari">Day {String(n + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="font-heading text-2xl text-navy md:text-3xl">{d.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-charcoal/75">{d.text}</p>
@@ -179,26 +179,16 @@ export default async function Page({ params }: P) {
         </div>
       </section>
 
-      {hasPackageDetails ? (
-        <section className="bg-ivory py-16 md:py-20">
-          <div className="luxury-container grid gap-6 md:grid-cols-2">
-            <article className="rounded-xl bg-white p-6 md:p-8">
-              <h2 className="font-heading text-3xl text-navy">Package inclusions</h2>
-              <ul className="mt-6 space-y-4">{i.inclusions?.map((item) => <li key={item} className="flex gap-3 text-sm leading-7 text-charcoal/80"><Check className="mt-1 h-5 w-5 shrink-0 text-safari" aria-hidden />{item}</li>)}</ul>
-            </article>
-            <article className="rounded-xl bg-white p-6 md:p-8">
-              <h2 className="font-heading text-3xl text-navy">Package exclusions</h2>
-              <ul className="mt-6 space-y-4">{i.exclusions?.map((item) => <li key={item} className="flex gap-3 text-sm leading-7 text-charcoal/80"><X className="mt-1 h-5 w-5 shrink-0 text-gold" aria-hidden />{item}</li>)}</ul>
-            </article>
-          </div>
-        </section>
-      ) : (
+      {hasPackageDetails && (
         <section className="mx-auto grid max-w-7xl gap-8 px-5 py-20 md:grid-cols-2 md:px-8">
-          <div className="border border-dashed border-sand p-8"><h2 className="text-2xl text-forest">Accommodation</h2><p className="mt-2 text-lg text-charcoal/70">Accommodation details to be added. Stays are selected to match your style and budget.</p></div>
-          <div className="border border-dashed border-sand p-8"><h2 className="text-2xl text-forest">Transport</h2><p className="mt-2 text-lg text-charcoal/70">Transport details to be added. Road and domestic flight options are confirmed in your proposal.</p></div>
-          <div><h2 className="mb-4 text-2xl text-forest">What&apos;s included</h2><ul className="space-y-3">{["Accommodation suited to your style", "Ground transport and transfers as agreed", "Guiding and park or activity access as agreed", "Planning support before and during your trip"].map((item) => <li key={item} className="flex gap-3 text-lg"><Check className="mt-1 h-5 w-5 shrink-0 text-forest" aria-hidden />{item}</li>)}</ul></div>
-          <div><h2 className="mb-4 text-2xl text-forest">What&apos;s excluded</h2><ul className="space-y-3">{["International flights", "Visa and entry fees", "Travel insurance", "Personal expenses and optional extras"].map((item) => <li key={item} className="flex gap-3 text-lg"><X className="mt-1 h-5 w-5 shrink-0 text-terracotta" aria-hidden />{item}</li>)}</ul></div>
-          <p className="text-charcoal/60 md:col-span-2">Final inclusions are confirmed in your personalised proposal.</p>
+          {i.inclusions?.length ? <article className="rounded-xl bg-white p-6 md:p-8">
+            <h2 className="font-heading text-3xl text-navy">Package inclusions</h2>
+            <ul className="mt-6 space-y-4">{i.inclusions.map((item) => <li key={item} className="flex gap-3 text-sm leading-7 text-charcoal/80"><Check className="mt-1 h-5 w-5 shrink-0 text-safari" aria-hidden />{item}</li>)}</ul>
+          </article> : null}
+          {i.exclusions?.length ? <article className="rounded-xl bg-white p-6 md:p-8">
+            <h2 className="font-heading text-3xl text-navy">Package exclusions</h2>
+            <ul className="mt-6 space-y-4">{i.exclusions.map((item) => <li key={item} className="flex gap-3 text-sm leading-7 text-charcoal/80"><X className="mt-1 h-5 w-5 shrink-0 text-gold" aria-hidden />{item}</li>)}</ul>
+          </article> : null}
         </section>
       )}
 

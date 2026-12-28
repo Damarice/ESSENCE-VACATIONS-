@@ -20,7 +20,7 @@ function FeatureImage({ src, alt }: { src: string; alt: string }) {
       {failed ? (
         <div className="flex h-full w-full flex-col items-center justify-center gap-1 border border-dashed border-charcoal/25 text-charcoal/40">
           <ImageIcon className="h-5 w-5" aria-hidden />
-          <span className="text-[0.65rem] uppercase tracking-[0.2em]">Image coming soon</span>
+          <span className="text-[0.65rem] uppercase tracking-[0.2em]">Image unavailable</span>
         </div>
       ) : (
         <Image src={src} alt={alt} fill sizes="176px" className="object-contain" onError={() => setFailed(true)} />
@@ -40,7 +40,7 @@ export function WhySection() {
           {features.map((f, i) => (
             <Reveal key={f.title} delay={i * 0.08} className="text-center">
               <FeatureImage src={f.image} alt={f.title} />
-              <h3 className="mt-8 text-xl uppercase tracking-wide text-terracotta md:text-2xl">{f.title}</h3>
+              <h3 className="mt-8 text-xl uppercase tracking-wide text-safari md:text-2xl">{f.title}</h3>
               <p className="mx-auto mt-3 max-w-xs text-lg leading-relaxed text-charcoal/85">{f.text}</p>
             </Reveal>
           ))}

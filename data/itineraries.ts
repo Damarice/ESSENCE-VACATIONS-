@@ -139,7 +139,7 @@ export const itineraries: Itinerary[] = [
     ],
     pricing: {
       explanation: "Rates are indicative for international non-resident guests travelling in a private 4x4 Safari Land Cruiser and include full-board accommodation, park fees and guided game drives.",
-      note: "Peak-season rates reflect higher seasonal lodge tariffs and the Maasai Mara National Reserve high-season entry fee (USD 200 per adult/day vs. USD 100 in green season).",
+      note: "Peak-season rates reflect higher lodge tariffs and the Maasai Mara high-season entry fee.",
       residentsNote: "East African citizens and residents should contact The Essence Vacations for a tailored KES quotation.",
       rates: [
         { season: "Green / Low Season (Jan 1 – Jun 30)", fourPlus: "From USD 1,850", twoGuests: "From USD 2,200", singleSupplement: "+ USD 380" },
@@ -213,7 +213,7 @@ export const itineraries: Itinerary[] = [
       "Full-board meals: breakfast, lunch and dinner.",
       "Private transport in a custom 4x4 Safari Land Cruiser with a pop-up roof.",
       "Services of an experienced, English-speaking professional driver-guide.",
-      "Park and conservancy entrance fees for Amboseli, Crescent Island, Hell's Gate and the Maasai Mara.",
+      "Park and conservancy entrance fees as specified in the itinerary.",
       "Lake Naivasha boat transfer to Crescent Island.",
       "Bottled drinking water during game drives.",
     ],

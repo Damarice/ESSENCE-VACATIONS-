@@ -1,11 +1,12 @@
 "use client";
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import type { Faq } from "@/data/faqs";
 
 export function FaqList({ items, idPrefix = "faq" }: { items: Faq[]; idPrefix?: string }) {
   const [open, setOpen] = useState<number | null>(0);
+  const reduceMotion = useReducedMotion();
   return (
     <div className="divide-y divide-forest/15 border-y border-forest/15">
       {items.map((f, i) => (
@@ -19,7 +20,7 @@ export function FaqList({ items, idPrefix = "faq" }: { items: Faq[]; idPrefix?: 
           </h3>
           <AnimatePresence initial={false}>
             {open === i && (
-              <motion.div id={`${idPrefix}-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35 }} className="overflow-hidden">
+              <motion.div id={`${idPrefix}-${i}`} initial={reduceMotion ? false : { height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.35 }} className="overflow-hidden">
                 <p className="pb-6 pr-10 text-lg leading-relaxed text-charcoal/75">{f.a}</p>
               </motion.div>
             )}

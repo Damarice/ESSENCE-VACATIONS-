@@ -9,7 +9,7 @@ const sections: { title: string; rows: [string, string][] }[] = [
   {
     title: "Overview",
     rows: [
-      ["Who we are", `${site.name} plans tailor-made journeys across Kenya. This page explains what personal information we collect through this website and how we use it.`],
+      ["Who we are", `${site.name} plans tailor-made journeys across Kenya and selected East African destinations. This page explains what personal information we collect through this website and how we use it.`],
       ["Contact", `Questions about your data? Email us at ${site.email}.`],
     ],
   },
@@ -25,7 +25,7 @@ const sections: { title: string; rows: [string, string][] }[] = [
     title: "How we use it",
     rows: [
       ["Our purpose", "We use your details only to reply to your inquiry, plan and arrange your trip, and keep in touch about it."],
-      ["Email delivery", "Form submissions are delivered to our inbox through EmailJS, a third-party email service."],
+      ["Email delivery", "Form submissions are sent to our company inbox through our authenticated SMTP email service."],
       ["Sharing", "Where it is needed to arrange your trip, we may share relevant details (such as names and travel dates) with the providers involved. We do not sell your personal information."],
     ],
   },

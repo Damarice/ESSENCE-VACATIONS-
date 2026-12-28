@@ -3,13 +3,17 @@
 @tailwind utilities;
 
 :root {
-  --font-heading: Georgia;
-  --font-body: Arial;
+  --brand-navy: 16 43 70;
+  --brand-gold: 201 164 76;
+  --brand-ivory: 245 241 232;
+  --brand-safari: 53 77 64;
+  --brand-white: 255 255 255;
+  --brand-charcoal: 37 37 37;
 }
 
 html {
   scroll-behavior: smooth;
-  font-family: var(--font-body), Arial, sans-serif;
+  font-family: var(--font-body), sans-serif;
 }
 
 @keyframes fadeIn {
@@ -18,9 +22,9 @@ html {
 }
 
 body {
-  font-family: var(--font-body), Arial, sans-serif;
-  background: #F5F1E8;
-  color: #252525;
+  font-family: var(--font-body), sans-serif;
+  background: rgb(var(--brand-ivory));
+  color: rgb(var(--brand-charcoal));
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -51,7 +55,7 @@ textarea {
   }
 
   .luxury-button-outline {
-    @apply luxury-button border border-gold text-gold hover:bg-gold hover:text-navy;
+    @apply luxury-button border border-navy text-navy hover:bg-navy hover:text-white;
   }
 }
 
@@ -70,13 +74,14 @@ textarea {
 }
 
 ::selection {
-  background: #C9A44C;
-  color: #102B46;
+  background: rgb(var(--brand-gold));
+  color: rgb(var(--brand-navy));
 }
 
 :focus-visible {
-  outline: 2px solid #C9A44C;
+  outline: 2px solid rgb(var(--brand-navy));
   outline-offset: 3px;
+  box-shadow: 0 0 0 2px rgb(var(--brand-white));
 }
 
 @media (prefers-reduced-motion: reduce) {
